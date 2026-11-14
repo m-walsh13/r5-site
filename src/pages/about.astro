@@ -155,8 +155,8 @@ const lines = [
   .line__body :global(.quote) { margin: 4px 0; }
   .line__line { font-weight: 600; }
 
-  /* Three across on desktop (5 people = 3 + 2); rows wrap and stay centred, so no card is stranded at the side. */
-  .people { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+  /* Three across on desktop (5 people = 3 + 2); a short last row sits on the left, lined up with the columns above. */
+  .people { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 24px; }
   .people > li { flex: 0 1 calc((100% - 48px) / 3); }
   .person { position: relative; display: flex; flex-direction: column; gap: 20px; padding: 12px; background: var(--r5-white); }
   .person__photo { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: calc(var(--r5-radius) - 6px); overflow: hidden; background: var(--r5-c-06); }
