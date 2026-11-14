@@ -170,7 +170,7 @@ export const securityOperations: Service[] = [
       'Protection for crews, equipment and working areas',
     ],
     closer: 'Your event. Our full attention.',
-    image: 'media',
+    image: 'nikeAfterDarkVenue',
     caption: 'Events & production · on schedule',
   },
   {
@@ -191,7 +191,7 @@ export const securityOperations: Service[] = [
       'Site guarding and response coordination',
     ],
     closer: 'You’ve got plans for the place. We’ll help protect them.',
-    image: 'construction',
+    image: 'r5PropertySite',
     caption: 'Sites · looked after, empty or not',
   },
 ];

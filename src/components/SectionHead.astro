@@ -1,13 +1,19 @@
 ---
 import Kicker from './Kicker.astro';
-interface Props { kicker: string; title: string; lead?: string; id?: string }
-const { kicker, title, lead, id } = Astro.props;
+// `sub` sits directly under the title (e.g. the client's paired review headings).
+interface Props { kicker: string; title: string; sub?: string; lead?: string; id?: string }
+const { kicker, title, sub, lead, id } = Astro.props;
 ---
 <div class="section-head" data-reveal>
   <div>
     <Kicker label={kicker} />
     <h2 class="h2" id={id}>{title}</h2>
+    {sub && <p class="section-head__sub">{sub}</p>}
   </div>
   {lead && <p class="lead" style="--i:2">{lead}</p>}
   <slot />
 </div>
+
+<style>
+  .section-head__sub { margin-top: 14px; font-size: var(--r5-lead); line-height: 1.4; font-weight: 500; color: var(--r5-text-secondary); }
+</style>

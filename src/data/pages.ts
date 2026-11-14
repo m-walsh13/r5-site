@@ -58,12 +58,20 @@ export const home = {
       'A physical security consultancy with the people to put plans into practice. Risk consultancy, penetration testing, investigations, intelligence and SIA-licensed guarding from London.',
   },
   opening: {
-    // NOT CLIENT COPY — eyebrow restored from the build version.
+    // NOT CLIENT COPY — eyebrow restored from the build version. Not shown while
+    // the quote sits above the headline (client's request, Nov 2026).
     kicker: 'Risk & security consultancy · London',
+    // Client: quote immediately above the headline.
     quote: { text: 'Let no act be done without a purpose.', cite: 'Marcus Aurelius' },
     title: 'Good advice. Especially when you’re paying for it.',
+    // Client's updated hero copy (R5 Website Images doc). His first paragraph
+    // read "from defence sector, hospitality to the defence sector" — taken as
+    // a typo for the original wording below.
     body: [
       'We’re a physical security consultancy with the people to put plans into practice. Our SIA-licensed guards work everywhere from hospitality to the defence sector. Our risk consultancy and intelligence work spans manufacturing, critical infrastructure and plenty in between.',
+      'We work with clients across a broad range of sectors, from defence, critical national infrastructure (CNI), pharmaceuticals and manufacturing to hospitality and retail, supporting both day-to-day security operations and specialist consultancy requirements.',
+    ],
+    approach: [
       'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or a team that can help you manage both.',
       'We work out what’s needed, put it in place and stay involved. Every recommendation should have a reason. Everyone on site should know why they’re there.',
     ],
@@ -98,14 +106,17 @@ export const home = {
     title: 'We keep interesting company.',
     lead: 'From art galleries to critical infrastructure, the surroundings change. The attention to detail doesn’t.',
   },
+  // Client order: this headline first, then "What our clients say".
   reviews: {
-    kicker: 'What our clients say',
+    kicker: 'Client reviews',
     title: 'We’ve said quite enough about ourselves.',
+    sub: 'What our clients say',
   },
 };
 
 /* ----------------------------------------------------------------- About */
-export type Person = { name: string; role: string; bio: string };
+// `photo` is a file in public/images/team/ (black and white, 4:5, grey backdrop).
+export type Person = { name: string; role: string; bio: string; photo: string };
 
 export const about = {
   // SEO meta written by us, not the client — client to confirm.
@@ -143,10 +154,11 @@ export const about = {
     kicker: 'Team profiles',
     title: 'Meet the team.',
     people: [
-      { name: 'Rich Hammond', role: 'Founder', bio: 'Rich is passionate about high standards and delivering the best possible security services across everything R5 does.' },
-      { name: 'Mark McSweeney', role: 'Director of Security Operations', bio: 'Mark leads R5’s security operations, drawing on his experience as a senior police leader. He’s responsible for making sure our teams are properly prepared and supported.' },
-      { name: 'Alannah', role: 'Operations Officer', bio: 'Alannah looks after the day-to-day running of R5, keeping the planning, administration and practical details organised so our people can get on with their work.' },
-      { name: 'Gabriel', role: 'Operations Support Lead', bio: 'Gabriel supports everything from operational deployments to troubleshooting with clients, and the practicalities in between. He’s there to make sure the right people are in the right place at the right time.' },
+      { name: 'Rich Hammond', role: 'Founder', photo: '/images/team/rich-hammond.webp', bio: 'Rich is passionate about high standards and delivering the best possible security services across everything R5 does.' },
+      { name: 'Mark McSweeney', role: 'Director of Security Operations', photo: '/images/team/mark-mcsweeney.webp', bio: 'Mark leads R5’s security operations, drawing on his experience as a senior police leader. He’s responsible for making sure our teams are properly prepared and supported.' },
+      { name: 'Vedran Prskalo', role: 'London Security Manager', photo: '/images/team/vedran-prskalo.webp', bio: 'With extensive experience in close protection and security operations, Vedran provides the on-the-ground leadership that keeps R5 Global’s London teams supported, focused and performing at their best. His hands-on approach ensures high standards across our sites and a consistent, professional service for our clients.' },
+      { name: 'Alannah', role: 'Operations Officer', photo: '/images/team/alannah.webp', bio: 'Alannah looks after the day-to-day running of R5, keeping the planning, administration and practical details organised so our people can get on with their work.' },
+      { name: 'Gabriel', role: 'Operations Support Lead', photo: '/images/team/gabriel.webp', bio: 'Gabriel supports everything from operational deployments to troubleshooting with clients, and the practicalities in between. He’s there to make sure the right people are in the right place at the right time.' },
     ] satisfies Person[],
   },
   // NOT CLIENT COPY — no wording supplied for these sitemap sections.
@@ -155,9 +167,11 @@ export const about = {
     title: 'Our accreditations',
     lead: 'Independent standards, independently checked.',
   },
+  // Client order: this headline first, then "What our clients say".
   reviews: {
-    kicker: 'What our clients say',
+    kicker: 'Client reviews',
     title: 'We’ve said quite enough about ourselves.',
+    sub: 'What our clients say',
   },
 };
 
@@ -203,7 +217,7 @@ export const consultingPage = {
     },
     {
       q: 'How do you keep investigations confidential?',
-      a: "Need-to-know from the start: a limited team, careful handling of information and nothing published that could identify a client. We don't name clients, and we don't share case details.",
+      a: 'Need-to-know from the start: a limited team and careful handling of information throughout the work.',
     },
     {
       q: 'Can you work alongside our in-house security or legal team?',
@@ -236,15 +250,11 @@ export const operationsPage = {
   },
   // NOT CLIENT COPY — sitemap section, no wording supplied.
   always: {
-    kicker: 'Deployment & confidentiality',
-    title: 'Always on. Never on the record.',
+    kicker: 'Deployment',
+    title: 'Always on.',
     deployed: {
       title: 'Deployed 24 / 7 / 365',
       text: "Our guards are deployed 24 hours a day, 365 days a year. Christmas Day, bank holidays, 3am on a Tuesday — security doesn't keep office hours, so neither do we.",
-    },
-    confidential: {
-      title: 'Confidential by default',
-      text: "We don't name clients, show logos or share details that could identify anyone. If you've worked with us, only you get to say so.",
     },
   },
   cases: {

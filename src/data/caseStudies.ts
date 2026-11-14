@@ -69,7 +69,7 @@ export const caseStudies: CaseStudyEntry[] = [
     sector: 'Events & Production',
     line: 'operations',
     services: ['event-production-security'],
-    image: 'eventTrusses',
+    image: 'nikeAfterDarkTeam',
     sections: [
       {
         heading: 'The request',

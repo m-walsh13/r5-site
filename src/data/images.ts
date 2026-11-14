@@ -1,6 +1,11 @@
-// Placeholder photography from Unsplash (free to use under the Unsplash licence).
-// Every image is matched to the content it sits beside. Swap `src` when real
-// photography is supplied — layout and treatment stay the same.
+// Site photography. Two kinds of entry:
+//  - Unsplash placeholders (free under the Unsplash licence): `src` is the CDN URL.
+//  - R5's own photos: `src` is a path in public/images/site/ WITHOUT the suffix;
+//    each has a `-sm.webp` (800px) and `-lg.webp` (up to 1600px) version, with
+//    their real widths in `local`.
+//  - Optional `focus`: where to anchor the crop (CSS object-position), for
+//    photos whose subject isn't central.
+// Every image is matched to the content it sits beside.
 
 export type ImageKey = keyof typeof images;
 
@@ -39,11 +44,6 @@ export const images = {
     src: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952',
     alt: "Consultants reviewing documents around a meeting table",
     credit: "Dylan Gillis", // https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY
-  },
-  reception: {
-    src: 'https://images.unsplash.com/photo-1543325042-c67825847491',
-    alt: "A marble reception desk in a corporate lobby",
-    credit: "Random Institute", // https://unsplash.com/photos/white-and-brown-table-FDcydLvV7Io
   },
   accessControl: {
     src: 'https://images.unsplash.com/photo-1636770192011-3df8d0c1436d',
@@ -90,11 +90,6 @@ export const images = {
     alt: "A glass-walled corridor between offices in a corporate building",
     credit: "Unsplash", // https://unsplash.com/photos/glass-paneled-long-wooden-floored-hallway
   },
-  eventTrusses: {
-    src: 'https://images.unsplash.com/photo-1781459359076-a1e563cbc7b2',
-    alt: "Event staging trusses against an open sky",
-    credit: "Unsplash", // https://unsplash.com/photos/two-white-metal-trusses-with-chains-against-a-sky
-  },
   westEnd: {
     src: 'https://images.unsplash.com/photo-1610813328519-0ade655c40c1',
     alt: "A curving West End street in central London on a clear day",
@@ -109,5 +104,32 @@ export const images = {
     src: 'https://images.unsplash.com/photo-1631651693480-97f1132e333d',
     alt: "Financial papers and a pen spread across a desk",
     credit: "Unsplash", // https://unsplash.com/photos/a-wooden-table-topped-with-papers-and-a-pen
+  },
+  // --- R5's own photography (client-supplied, Nov 2026) ---
+  r5SecurityOperations: {
+    src: '/images/site/r5-security-operations',
+    alt: 'An R5 Global security officer in a hi-vis vest overseeing a night-time running event',
+    credit: 'R5 Global',
+    local: { sm: 800, lg: 1546 },
+  },
+  r5PropertySite: {
+    src: '/images/site/r5-property-site',
+    alt: 'An R5 Global security officer standing in the doorway of a brick building',
+    credit: 'R5 Global',
+    local: { sm: 800, lg: 1600 },
+    focus: '18% 50%',
+  },
+  nikeAfterDarkVenue: {
+    src: '/images/site/nike-after-dark-venue',
+    alt: 'The Nike After Dark Tour London event venue lit in red',
+    credit: 'R5 Global',
+    local: { sm: 800, lg: 1546 },
+  },
+  nikeAfterDarkTeam: {
+    src: '/images/site/nike-after-dark-team',
+    alt: 'The R5 Global security team in front of the Nike After Dark Tour “RUN” tent',
+    credit: 'R5 Global',
+    local: { sm: 800, lg: 1086 },
+    focus: '50% 80%',
   },
 } as const;

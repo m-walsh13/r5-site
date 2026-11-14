@@ -8,3 +8,6 @@ dist/
 r5-kit/
 apple-design-skill-main/
 .claude/
+
+# Private working notes (client feedback tracker)
+CHANGES-TRACKER.md
