@@ -41,6 +41,7 @@ const pillars = [
         <h1 class="h1 hero__title" id="hero-title">
           {words.map((w, i) => <Fragment><span class="w"><span style={`--w:${i}`}>{w}</span></span>{i < words.length - 1 && ' '}</Fragment>)}
         </h1>
+        <p class="lead hero__lead">{home.opening.intro}</p>
         <div class="btn-row hero__cta">
           <Button href={contactHref}>{home.opening.cta}</Button>
           <Button href="#services" variant="ghost">{home.opening.secondaryCta}</Button>
@@ -54,16 +55,15 @@ const pillars = [
     </div>
   </section>
 
-  <!-- Approach: who we are, who we work with, how we start (moved out of the hero to keep it short) -->
+  <!-- Approach: who we work with, how we start, how we work -->
   <section class="section section--band approach" aria-label={home.opening.approachKicker}>
     <div class="container approach__grid" data-reveal>
       <div class="approach__quote">
         <Kicker label={home.opening.approachKicker} />
-        <p class="approach__headline">{home.opening.body[0]}</p>
+        <p class="approach__headline">{home.opening.approach[0]}</p>
       </div>
       <div class="approach__copy">
-        <p class="approach__lead">{home.opening.approach[0]}</p>
-        <p class="body body-secondary">{home.opening.approach[1]}</p>
+        <p class="approach__lead">{home.opening.approach[1]}</p>
         <p class="body body-secondary">{home.opening.approach[2]}</p>
       </div>
     </div>
@@ -181,6 +181,7 @@ const pillars = [
   .hero__title { max-width: 13ch; font-size: clamp(40px, 5.6vw, var(--r5-h1)); }
   .hero__title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .hero__title .w > span { display: inline-block; animation: word-up 1000ms var(--r5-ease-out) both; animation-delay: calc(120ms + var(--w) * 90ms); }
+  .hero__lead { max-width: 36ch; animation: fade-up 900ms var(--r5-ease-out) 520ms both; }
   .hero__cta { animation: fade-up 900ms var(--r5-ease-out) 640ms both; }
   .hero__status { animation: fade-up 900ms var(--r5-ease-out) 760ms both; }
   .hero__visual { position: relative; width: min(100%, 560px); justify-self: end; padding: 36px; animation: fade-in 1400ms var(--r5-ease) 200ms both; }
@@ -269,6 +270,6 @@ const pillars = [
   @media (max-width: 900px) { .book__grid { grid-template-columns: 1fr; gap: 40px; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__title .w > span, .hero__copy :global(.hero__quote), .hero__cta, .hero__status, .hero__visual { animation: none; }
+    .hero__title .w > span, .hero__copy :global(.hero__quote), .hero__lead, .hero__cta, .hero__status, .hero__visual { animation: none; }
   }
 </style>

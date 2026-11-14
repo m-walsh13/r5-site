@@ -64,15 +64,23 @@ export const home = {
     // Client: quote immediately above the headline.
     quote: { text: 'Let no act be done without a purpose.', cite: 'Marcus Aurelius' },
     title: 'Good advice. Especially when you’re paying for it.',
-    // Client's updated hero copy (R5 Website Images doc). His first paragraph
-    // read "from defence sector, hospitality to the defence sector" — taken as
-    // a typo for the original wording below. This paragraph opens the section
-    // under the hero (hero is quote → headline → buttons only).
-    body: [
-      'We’re a physical security consultancy with the people to put plans into practice. Our SIA-licensed guards work everywhere from hospitality to the defence sector. Our risk consultancy and intelligence work spans manufacturing, critical infrastructure and plenty in between.',
-    ],
-    // Section under the hero: who we work with, then how we start.
+    // Hero line under the headline: the client's own first sentence, verbatim.
+    intro: 'We’re a physical security consultancy with the people to put plans into practice.',
+    // "Our approach" (section under the hero). TIGHTENED BY US from the client's
+    // four paragraphs below — same points, same voice, ~40% shorter.
+    // CLIENT TO APPROVE. [0] merges his guards/consultancy sentences with his
+    // sectors paragraph; [1] trims "a team that can help you manage both";
+    // [2] is verbatim.
     approach: [
+      'From defence, critical national infrastructure and pharmaceuticals to manufacturing, hospitality and retail, we support both day-to-day security operations and specialist consultancy.',
+      'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or both.',
+      'We work out what’s needed, put it in place and stay involved. Every recommendation should have a reason. Everyone on site should know why they’re there.',
+    ],
+    // Client's original wording, kept for reference (not shown). His first
+    // paragraph read "from defence sector, hospitality to the defence sector",
+    // taken as a typo for the wording below.
+    approachClient: [
+      'We’re a physical security consultancy with the people to put plans into practice. Our SIA-licensed guards work everywhere from hospitality to the defence sector. Our risk consultancy and intelligence work spans manufacturing, critical infrastructure and plenty in between.',
       'We work with clients across a broad range of sectors, from defence, critical national infrastructure (CNI), pharmaceuticals and manufacturing to hospitality and retail, supporting both day-to-day security operations and specialist consultancy requirements.',
       'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or a team that can help you manage both.',
       'We work out what’s needed, put it in place and stay involved. Every recommendation should have a reason. Everyone on site should know why they’re there.',
