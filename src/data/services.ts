@@ -39,7 +39,7 @@ export const consulting: Service[] = [
       'Security policies, procedures and outsourced management',
       'Licensing support',
     ],
-    image: 'officeCorridor',
+    image: 'r5Consultancy',
     caption: 'Premises · what’s working, where the gaps are',
   },
   {

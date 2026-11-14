@@ -40,11 +40,6 @@ export const images = {
     alt: "The curved glass facade of a commercial office building",
     credit: "Kenrick Baksh", // https://unsplash.com/photos/white-and-blue-glass-walled-building-Wm8opOd-MDE
   },
-  consultingTable: {
-    src: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952',
-    alt: "Consultants reviewing documents around a meeting table",
-    credit: "Dylan Gillis", // https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY
-  },
   accessControl: {
     src: 'https://images.unsplash.com/photo-1636770192011-3df8d0c1436d',
     alt: "A card reader mounted beside a secure steel door",
@@ -85,11 +80,6 @@ export const images = {
     alt: "A bright meeting room with a wooden boardroom table and chairs",
     credit: "Unsplash", // https://unsplash.com/photos/brown-wooden-9-piece-office-table-and-chairs-1RT4txDDAbM
   },
-  officeCorridor: {
-    src: 'https://images.unsplash.com/photo-1554232456-8727aae0cfa4',
-    alt: "A glass-walled corridor between offices in a corporate building",
-    credit: "Unsplash", // https://unsplash.com/photos/glass-paneled-long-wooden-floored-hallway
-  },
   westEnd: {
     src: 'https://images.unsplash.com/photo-1610813328519-0ade655c40c1',
     alt: "A curving West End street in central London on a clear day",
@@ -106,6 +96,15 @@ export const images = {
     credit: "Unsplash", // https://unsplash.com/photos/a-wooden-table-topped-with-papers-and-a-pen
   },
   // --- R5's own photography (client-supplied, Nov 2026) ---
+  // Client's pick for Consultancy & Intelligence (main) and Security & Risk.
+  // Only 798px wide — ASK CLIENT for the original / a higher-res frame.
+  r5Consultancy: {
+    src: '/images/site/r5-consultancy',
+    alt: 'An R5 Global consultant in conversation, hands clasped beside a studio microphone, R5 patch on his jacket',
+    credit: 'R5 Global',
+    local: { sm: 798, lg: 798 },
+    focus: '50% 40%',
+  },
   r5SecurityOperations: {
     src: '/images/site/r5-security-operations',
     alt: 'An R5 Global security officer in a hi-vis vest overseeing a night-time running event',

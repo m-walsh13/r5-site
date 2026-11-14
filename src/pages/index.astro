@@ -28,7 +28,7 @@ const words = home.opening.title.split(' ');
 // Selected work: one featured + two more, mixing both service lines.
 const selected = ['raising-canes', 'nike-after-dark-tour-london', 'critical-infrastructure-penetration-testing'].map((slug) => caseStudies.find((c) => c.slug === slug)!);
 const pillars = [
-  { key: 'consulting', intro: consultingIntro, href: link('/consulting/'), image: 'consultingTable', services: consulting, band: false },
+  { key: 'consulting', intro: consultingIntro, href: link('/consulting/'), image: 'r5Consultancy', services: consulting, band: false },
   { key: 'operations', intro: operationsIntro, href: link('/security-operations/'), image: 'r5SecurityOperations', services: securityOperations, band: true },
 ] as const;
 ---
