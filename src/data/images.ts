@@ -5,6 +5,8 @@
 //    their real widths in `local`.
 //  - Optional `focus`: where to anchor the crop (CSS object-position), for
 //    photos whose subject isn't central.
+//  - Optional `logo: true`: shown at natural size, centred on soft white, no
+//    photo treatment (for client logos standing in for a photo).
 // Every image is matched to the content it sits beside.
 
 export type ImageKey = keyof typeof images;
@@ -80,11 +82,6 @@ export const images = {
     alt: "A bright meeting room with a wooden boardroom table and chairs",
     credit: "Unsplash", // https://unsplash.com/photos/brown-wooden-9-piece-office-table-and-chairs-1RT4txDDAbM
   },
-  westEnd: {
-    src: 'https://images.unsplash.com/photo-1610813328519-0ade655c40c1',
-    alt: "A curving West End street in central London on a clear day",
-    credit: "Unsplash", // https://unsplash.com/photos/red-and-black-bus-on-road-near-building-during-daytime
-  },
   substation: {
     src: 'https://images.unsplash.com/photo-1790994538837-6b20c2473b6d',
     alt: "A secured gate in front of an electrical substation",
@@ -104,6 +101,14 @@ export const images = {
     credit: 'R5 Global',
     local: { sm: 798, lg: 798 },
     focus: '50% 40%',
+  },
+  // Stand-in until there's a project photo. CLIENT TO CONFIRM logo permission.
+  raisingCanesLogo: {
+    src: '/images/site/raising-canes-logo',
+    alt: 'Raising Cane’s Chicken Fingers logo',
+    credit: 'Raising Cane’s',
+    local: { sm: 296, lg: 296 },
+    logo: true,
   },
   r5SecurityOperations: {
     src: '/images/site/r5-security-operations',

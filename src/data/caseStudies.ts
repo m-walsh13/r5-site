@@ -151,7 +151,7 @@ export const caseStudies: CaseStudyEntry[] = [
     sector: 'Retail & Hospitality',
     line: 'both',
     services: ['security-risk-consultancy', 'guarding-asset-protection'],
-    image: 'westEnd',
+    image: 'raisingCanesLogo',
     sections: [
       {
         heading: 'The request',

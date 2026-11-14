@@ -16,6 +16,11 @@ const { image, sizes = '(max-width: 820px) 100vw, 50vw', eager = false, width = 
 const img = images[image];
 const local = 'local' in img ? img.local : null;
 const focus = 'focus' in img ? img.focus : undefined;
+const logo = 'logo' in img && img.logo;
+// Logos: never upscaled, centred on soft white, no photo filter.
+const style = logo
+  ? 'object-fit: scale-down; padding: 8%; background: var(--r5-white); filter: none;'
+  : focus ? `object-position: ${focus}` : undefined;
 const widths = [480, 800, 1200, 1600, 2000];
 const url = (w: number) => `${img.src}?auto=format&fit=crop&w=${w}&q=68`;
 const src = local ? link(`${img.src}-lg.webp`) : url(1200);
@@ -34,5 +39,5 @@ const srcset = local
   decoding="async"
   fetchpriority={eager ? 'high' : 'auto'}
   class={className}
-  style={focus ? `object-position: ${focus}` : undefined}
+  style={style}
 />
