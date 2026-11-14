@@ -87,6 +87,12 @@ export const images = {
     alt: 'A boardroom table with a single fly on the wall behind it',
     credit: 'Supplied by R5 Global',
     local: { sm: 800, lg: 1600 },
+    focus: '86% 45%', // the fly sits at the right edge; keep it in frame
+  },
+  cctvPole: {
+    src: 'https://images.unsplash.com/photo-1761489798133-acc5e4decb30',
+    alt: 'A dome CCTV camera on a lamp post beside a curved glass canopy, in black and white',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/security-camera-office-building
   },
   rooftopDoberman: {
     src: 'https://images.unsplash.com/photo-1597222841668-7f835b620228',
