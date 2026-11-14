@@ -80,11 +80,13 @@ export const images = {
     focus: '50% 22%',
     art: true,
   },
-  // Licensed stand-in for the client's "fly on the wall" (his own file has an unknown source and looks AI-generated).
+  // Client's own pick ("fly on the wall"), used at Myles' request. Source unknown and it looks
+  // AI-generated — CLIENT TO CONFIRM it's his to use. Licensed Unsplash alternative: photo-1626765702953-adc1a858a274.
   tscmFly: {
-    src: 'https://images.unsplash.com/photo-1626765702953-adc1a858a274',
-    alt: 'A fly perched on a wire, looking straight at the camera',
-    credit: 'Unsplash', // https://unsplash.com/s/photos/housefly
+    src: '/images/site/tscm-fly-on-the-wall',
+    alt: 'A boardroom table with a single fly on the wall behind it',
+    credit: 'Supplied by R5 Global',
+    local: { sm: 800, lg: 1600 },
   },
   rooftopDoberman: {
     src: 'https://images.unsplash.com/photo-1597222841668-7f835b620228',

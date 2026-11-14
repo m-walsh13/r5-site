@@ -122,7 +122,7 @@ export const consulting: Service[] = [
     ],
     closer: 'Private should mean private.',
     image: 'tscmFly',
-    caption: 'Boardrooms · no uninvited audience',
+    caption: 'Boardrooms · swept, not assumed',
   },
 ];
 
