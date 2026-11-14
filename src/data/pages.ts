@@ -66,12 +66,14 @@ export const home = {
     title: 'Good advice. Especially when you’re paying for it.',
     // Client's updated hero copy (R5 Website Images doc). His first paragraph
     // read "from defence sector, hospitality to the defence sector" — taken as
-    // a typo for the original wording below.
+    // a typo for the original wording below. Only this paragraph stays in the
+    // hero; his sectors paragraph opens the section underneath.
     body: [
       'We’re a physical security consultancy with the people to put plans into practice. Our SIA-licensed guards work everywhere from hospitality to the defence sector. Our risk consultancy and intelligence work spans manufacturing, critical infrastructure and plenty in between.',
-      'We work with clients across a broad range of sectors, from defence, critical national infrastructure (CNI), pharmaceuticals and manufacturing to hospitality and retail, supporting both day-to-day security operations and specialist consultancy requirements.',
     ],
+    // Section under the hero: who we work with, then how we start.
     approach: [
+      'We work with clients across a broad range of sectors, from defence, critical national infrastructure (CNI), pharmaceuticals and manufacturing to hospitality and retail, supporting both day-to-day security operations and specialist consultancy requirements.',
       'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or a team that can help you manage both.',
       'We work out what’s needed, put it in place and stay involved. Every recommendation should have a reason. Everyone on site should know why they’re there.',
     ],

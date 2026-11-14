@@ -43,7 +43,6 @@ const pillars = [
         </h1>
         <div class="hero__body">
           <p class="lead hero__lead">{home.opening.body[0]}</p>
-          <p class="body body-secondary hero__more">{home.opening.body[1]}</p>
         </div>
         <div class="btn-row hero__cta">
           <Button href={contactHref}>{home.opening.cta}</Button>
@@ -58,7 +57,7 @@ const pillars = [
     </div>
   </section>
 
-  <!-- Approach: the rest of the opening copy (the quote now sits above the hero headline) -->
+  <!-- Approach: who we work with, then how we start (moved out of the hero to keep it short) -->
   <section class="section section--band approach" aria-label={home.opening.approachKicker}>
     <div class="container approach__grid" data-reveal>
       <div class="approach__quote">
@@ -67,6 +66,7 @@ const pillars = [
       </div>
       <div class="approach__copy">
         <p class="approach__lead">{home.opening.approach[1]}</p>
+        <p class="body body-secondary">{home.opening.approach[2]}</p>
       </div>
     </div>
   </section>
@@ -193,7 +193,8 @@ const pillars = [
   @keyframes fade-in { from { opacity: 0; transform: scale(0.97); } }
   @media (max-width: 900px) {
     .hero__grid { grid-template-columns: 1fr; gap: 24px; }
-    .hero__visual { justify-self: center; width: min(100%, 440px); order: -1; padding: 20px; }
+    /* Copy first on phones so the quote, headline and intro are seen at once; dial follows. */
+    .hero__visual { justify-self: center; width: min(100%, 380px); padding: 20px; margin-top: 8px; }
   }
 
   /* Proof */
@@ -203,7 +204,7 @@ const pillars = [
   .approach__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
   .approach__quote { display: grid; gap: 24px; }
   .approach__quote :global(.kicker) { margin-bottom: 0; }
-  .approach__headline { font-size: var(--r5-h3); line-height: 1.3; font-weight: 500; letter-spacing: -0.005em; text-wrap: balance; }
+  .approach__headline { font-size: 24px; line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; text-wrap: pretty; }
   .approach__copy { display: grid; gap: 18px; max-width: 60ch; padding-top: 44px; }
   .approach__lead { font-size: var(--r5-lead); line-height: var(--r5-lead-lh); }
   @media (max-width: 900px) {
