@@ -5,8 +5,9 @@
 //    their real widths in `local`.
 //  - Optional `focus`: where to anchor the crop (CSS object-position), for
 //    photos whose subject isn't central.
-//  - Optional `logo: true`: shown at natural size, centred on soft white, no
-//    photo treatment (for client logos standing in for a photo).
+//  - Optional `logo: true`: logo contained and centred on a flat panel
+//    (`logoBg`, default soft white), no photo treatment — for client logos
+//    standing in for a photo.
 // Every image is matched to the content it sits beside.
 
 export type ImageKey = keyof typeof images;
@@ -107,8 +108,9 @@ export const images = {
     src: '/images/site/raising-canes-logo',
     alt: 'Raising Cane’s Chicken Fingers logo',
     credit: 'Raising Cane’s',
-    local: { sm: 296, lg: 296 },
+    local: { sm: 800, lg: 1280 },
     logo: true,
+    logoBg: 'var(--r5-charcoal)',
   },
   r5SecurityOperations: {
     src: '/images/site/r5-security-operations',
