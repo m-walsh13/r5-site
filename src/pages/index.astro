@@ -190,8 +190,8 @@ const pillars = [
   @keyframes fade-in { from { opacity: 0; transform: scale(0.97); } }
   @media (max-width: 900px) {
     .hero__grid { grid-template-columns: 1fr; gap: 24px; }
-    /* Copy first on phones so the quote, headline and intro are seen at once; dial follows. */
-    .hero__visual { justify-self: center; width: min(100%, 380px); padding: 20px; margin-top: 8px; }
+    /* Dial first on phones and tablets, kept compact so the headline still shows on the first screen. */
+    .hero__visual { order: -1; justify-self: center; width: min(100%, 320px); padding: 16px; }
   }
 
   /* Proof */

@@ -72,7 +72,7 @@ export const home = {
     // sectors paragraph; [1] trims "a team that can help you manage both";
     // [2] is verbatim.
     approach: [
-      'From defence, critical national infrastructure and pharmaceuticals to manufacturing, hospitality and retail, we support both day-to-day security operations and specialist consultancy.',
+      'From defence, critical national infrastructure (CNI) and pharmaceuticals to manufacturing, hospitality and retail, our SIA-licensed officers and consultants support both day-to-day security operations and specialist requirements.',
       'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or both.',
       'We work out what’s needed, put it in place and stay involved. Every recommendation should have a reason. Everyone on site should know why they’re there.',
     ],
