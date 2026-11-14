@@ -66,8 +66,8 @@ export const home = {
     title: 'Good advice. Especially when you’re paying for it.',
     // Client's updated hero copy (R5 Website Images doc). His first paragraph
     // read "from defence sector, hospitality to the defence sector" — taken as
-    // a typo for the original wording below. Only this paragraph stays in the
-    // hero; his sectors paragraph opens the section underneath.
+    // a typo for the original wording below. This paragraph opens the section
+    // under the hero (hero is quote → headline → buttons only).
     body: [
       'We’re a physical security consultancy with the people to put plans into practice. Our SIA-licensed guards work everywhere from hospitality to the defence sector. Our risk consultancy and intelligence work spans manufacturing, critical infrastructure and plenty in between.',
     ],
