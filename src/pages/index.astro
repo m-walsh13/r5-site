@@ -57,23 +57,14 @@ const pillars = [
     </div>
   </section>
 
-  <!-- Approach: who we work with, then how we start (moved out of the hero to keep it short) -->
-  <section class="section section--band approach" aria-label={home.opening.approachKicker}>
-    <div class="container approach__grid" data-reveal>
-      <div class="approach__quote">
-        <Kicker label={home.opening.approachKicker} />
-        <p class="approach__headline">{home.opening.approach[0]}</p>
-      </div>
-      <div class="approach__copy">
-        <p class="approach__lead">{home.opening.approach[1]}</p>
-        <p class="body body-secondary">{home.opening.approach[2]}</p>
-      </div>
-    </div>
-  </section>
-
   <!-- Consultancy overview · Operations overview -->
   {pillars.map((p, idx) => (
     <section class={`section pillar-intro ${p.band ? 'section--band pillar-intro--reverse' : ''}`} id={idx === 0 ? 'services' : undefined} aria-labelledby={`${p.key}-title`}>
+      {idx === 0 && (
+        <div class="container services-lead" data-reveal>
+          <p class="services-lead__text">{home.opening.approach[1]}</p>
+        </div>
+      )}
       <div class="container pillar-intro__grid">
         <div class="pillar-intro__copy" data-reveal>
           <h2 class="h2" id={`${p.key}-title`}>{p.intro.name}</h2>
@@ -131,7 +122,12 @@ const pillars = [
   <!-- Sectors (+ accreditations) -->
   <section class="section proof" aria-labelledby="proof-title">
     <div class="container">
-      <SectionHead kicker={home.sectors.kicker} title={home.sectors.title} lead={home.sectors.lead} id="proof-title" />
+      <SectionHead kicker={home.sectors.kicker} title={home.sectors.title} id="proof-title">
+        <div class="proof__side">
+          <p class="lead">{home.sectors.lead}</p>
+          <p class="body body-secondary">{home.opening.approach[0]}</p>
+        </div>
+      </SectionHead>
       <Accreditations />
     </div>
     <div class="proof__marquee"><SectorMarquee /></div>
@@ -199,18 +195,9 @@ const pillars = [
 
   /* Proof */
   .proof__marquee { margin-top: 56px; }
-
-  /* Approach */
-  .approach__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
-  .approach__quote { display: grid; gap: 24px; }
-  .approach__quote :global(.kicker) { margin-bottom: 0; }
-  .approach__headline { font-size: 24px; line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; text-wrap: pretty; }
-  .approach__copy { display: grid; gap: 18px; max-width: 60ch; padding-top: 44px; }
-  .approach__lead { font-size: var(--r5-lead); line-height: var(--r5-lead-lh); }
-  @media (max-width: 900px) {
-    .approach__grid { grid-template-columns: 1fr; }
-    .approach__copy { padding-top: 0; }
-  }
+  .proof__side { display: grid; gap: 16px; max-width: 46ch; }
+  .services-lead { margin-bottom: clamp(40px, 5vw, 64px); }
+  .services-lead__text { max-width: 34ch; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
 
   /* Pillar overviews (client copy) */
   .pillar-intro__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }

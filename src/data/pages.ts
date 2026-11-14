@@ -71,7 +71,9 @@ export const home = {
     body: [
       'We’re a physical security consultancy with the people to put plans into practice. Our SIA-licensed guards work everywhere from hospitality to the defence sector. Our risk consultancy and intelligence work spans manufacturing, critical infrastructure and plenty in between.',
     ],
-    // Section under the hero: who we work with, then how we start.
+    // Client copy, spread through Home (no 'Our approach' section any more):
+    // [0] sits in the Sectors section, [1] introduces the two service lines,
+    // [2] is NOT shown on Home: it repeats Why R5 — Myles to confirm with client.
     approach: [
       'We work with clients across a broad range of sectors, from defence, critical national infrastructure (CNI), pharmaceuticals and manufacturing to hospitality and retail, supporting both day-to-day security operations and specialist consultancy requirements.',
       'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or a team that can help you manage both.',
