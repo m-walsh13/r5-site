@@ -5,6 +5,7 @@
 //    their real widths in `local`.
 //  - Optional `focus`: where to anchor the crop (CSS object-position), for
 //    photos whose subject isn't central.
+//  - Optional `art: true`: a painting — shown in its own colours, no muting filter.
 //  - Optional `logo: true`: logo contained and centred on a flat panel
 //    (`logoBg`, default soft white), no photo treatment — for client logos
 //    standing in for a photo.
@@ -48,21 +49,6 @@ export const images = {
     alt: "A card reader mounted beside a secure steel door",
     credit: "Caleb Wright", // https://unsplash.com/photos/a-close-up-of-a-metal-door-with-a-red-light-on-it-NEbllmrTUMQ
   },
-  analyst: {
-    src: 'https://images.unsplash.com/photo-1615914143778-1a1a6e50c5dd',
-    alt: "An analyst writing notes beside a laptop",
-    credit: "Vadim Bozhko", // https://unsplash.com/photos/person-writing-in-notebook-at-desk-lbO1iCnbTW0
-  },
-  filing: {
-    src: 'https://images.unsplash.com/photo-1569235186275-626cb53b83ce',
-    alt: "An open drawer of a filing cabinet",
-    credit: "Maksym Kaharlytskyi", // https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg
-  },
-  lobby: {
-    src: 'https://images.unsplash.com/photo-1768270181430-3e3672a32283',
-    alt: "A modern office lobby with marble floors",
-    credit: "Andy Wang", // https://unsplash.com/photos/modern-lobby-with-marble-floors-and-decorative-ceiling-08MQb0SSUDQ
-  },
   gallery: {
     src: 'https://images.unsplash.com/photo-1735605917461-4c1b77a6616f',
     alt: "A gallery hung with valuable paintings",
@@ -78,22 +64,43 @@ export const images = {
     alt: "The London skyline at dusk",
     credit: "Andrea De Santis", // https://unsplash.com/photos/a-view-of-a-city-at-sunset-with-boats-in-the-water-onNuFFz3L_E
   },
-  boardroom: {
-    src: 'https://images.unsplash.com/photo-1571624436279-b272aff752b5',
-    alt: "A bright meeting room with a wooden boardroom table and chairs",
-    credit: "Unsplash", // https://unsplash.com/photos/brown-wooden-9-piece-office-table-and-chairs-1RT4txDDAbM
-  },
   substation: {
     src: 'https://images.unsplash.com/photo-1790994538837-6b20c2473b6d',
     alt: "A secured gate in front of an electrical substation",
     credit: "Unsplash", // https://unsplash.com/photos/a-chain-link-gate-with-geometric-metal-bars-in-front-of-an-electrical-substation
   },
-  casePapers: {
-    src: 'https://images.unsplash.com/photo-1631651693480-97f1132e333d',
-    alt: "Financial papers and a pen spread across a desk",
-    credit: "Unsplash", // https://unsplash.com/photos/a-wooden-table-topped-with-papers-and-a-pen
-  },
   // --- R5's own photography (client-supplied, Nov 2026) ---
+  // --- Chosen by Myles from the image sketchbook, 14 Nov 2026 ---
+  // Client's pick. 18th-century painting (public domain); larger copy supplied by Myles.
+  justiceAllegory: {
+    src: '/images/site/justice-allegory',
+    alt: 'An 18th-century allegorical painting of Justice, seated on a cloud and holding out a pair of scales',
+    credit: 'Public domain',
+    local: { sm: 800, lg: 943 },
+    focus: '50% 22%',
+    art: true,
+  },
+  // Licensed stand-in for the client's "fly on the wall" (his own file has an unknown source and looks AI-generated).
+  tscmFly: {
+    src: 'https://images.unsplash.com/photo-1626765702953-adc1a858a274',
+    alt: 'A fly perched on a wire, looking straight at the camera',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/housefly
+  },
+  rooftopDoberman: {
+    src: 'https://images.unsplash.com/photo-1597222841668-7f835b620228',
+    alt: 'A Doberman keeping watch from the top of a white wall against a blue sky',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/doberman-sitting
+  },
+  grandEntrance: {
+    src: 'https://images.unsplash.com/photo-1779764372293-d2b99883cb45',
+    alt: 'Security guards at the red-carpeted entrance of a grand building at night',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/doorman
+  },
+  shipFigurehead: {
+    src: 'https://images.unsplash.com/photo-1793308523024-0c61b74555d5',
+    alt: 'The gilded figurehead of a sailing ship, with a Venetian bell tower in the distance',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/tall-ship-bow
+  },
   // Client's pick for Consultancy & Intelligence (main) and Security & Risk.
   // Only 798px wide — ASK CLIENT for the original / a higher-res frame.
   r5Consultancy: {

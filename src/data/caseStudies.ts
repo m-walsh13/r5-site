@@ -243,7 +243,7 @@ export const caseStudies: CaseStudyEntry[] = [
     sector: 'International',
     line: 'consulting',
     services: ['corporate-investigations', 'intelligence-threat-monitoring'],
-    image: 'casePapers',
+    image: 'shipFigurehead',
     sections: [
       {
         heading: 'The request',

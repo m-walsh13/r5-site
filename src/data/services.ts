@@ -80,8 +80,8 @@ export const consulting: Service[] = [
       'Discreet surveillance and enquiries',
       'Evidence gathering and reporting',
     ],
-    image: 'filing',
-    caption: 'Records · reviewed in confidence',
+    image: 'justiceAllegory',
+    caption: 'Justice · the facts, weighed',
   },
   {
     id: 'intelligence-threat-monitoring',
@@ -100,8 +100,8 @@ export const consulting: Service[] = [
       'Regular briefings and tailored reporting',
     ],
     closer: 'A little notice can make a considerable difference.',
-    image: 'analyst',
-    caption: 'Briefings · relevant, checked, explained',
+    image: 'rooftopDoberman',
+    caption: 'On watch · before it matters',
   },
   {
     id: 'technical-surveillance-countermeasures',
@@ -121,8 +121,8 @@ export const consulting: Service[] = [
       'Advice on protecting confidential conversations',
     ],
     closer: 'Private should mean private.',
-    image: 'boardroom',
-    caption: 'Boardrooms · swept, not assumed',
+    image: 'tscmFly',
+    caption: 'Boardrooms · no uninvited audience',
   },
 ];
 
@@ -146,7 +146,7 @@ export const securityOperations: Service[] = [
       'SC-cleared personnel for sensitive environments',
     ],
     closer: 'Good people. Good judgement. Fewer surprises.',
-    image: 'lobby',
+    image: 'grandEntrance',
     caption: 'Front of house · first impression, first line',
   },
   {

@@ -21,7 +21,7 @@ const logoBg = 'logoBg' in img ? img.logoBg : 'var(--r5-white)';
 // Logos: contained with breathing room on a flat panel, no photo filter.
 const style = logo
   ? `object-fit: contain; padding: 12% 18%; background: ${logoBg}; filter: none;`
-  : focus ? `object-position: ${focus}` : undefined;
+  : [focus ? `object-position: ${focus}` : '', 'art' in img && img.art ? 'filter: none' : ''].filter(Boolean).join('; ') || undefined;
 const widths = [480, 800, 1200, 1600, 2000];
 const url = (w: number) => `${img.src}?auto=format&fit=crop&w=${w}&q=68`;
 const src = local ? link(`${img.src}-lg.webp`) : url(1200);
