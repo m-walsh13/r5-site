@@ -150,8 +150,8 @@ export const securityOperations: Service[] = [
     caption: 'Front of house · first impression, first line',
   },
   {
-    // CLIENT TO CONFIRM: heading reads "Event & Film, TV & Production Security"
-    // in the service section but "Event & Production Security" in the menu.
+    // Client confirmed (Nov 2026): "Event & Production Security" everywhere;
+    // film and TV are covered in the description.
     id: 'event-production-security',
     name: 'Event & Production Security',
     short: 'Events & production',
