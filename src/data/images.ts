@@ -21,6 +21,11 @@ export const images = {
     alt: "The City of London skyline on a clear day",
     credit: "Timothy Batchelder", // https://unsplash.com/photos/city-buildings-near-body-of-water-during-daytime-5wpczBCo0rQ
   },
+  pharma: {
+    src: 'https://images.unsplash.com/photo-1579165466949-3180a3d056d5',
+    alt: 'A scientist in a gown and gloves using a pipette over rows of sample vials in a laboratory',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/pharmaceutical-laboratory
+  },
   defence: {
     src: 'https://images.unsplash.com/photo-1642137006177-8257e34d8af8',
     alt: "A white radar dome on a steel tower against a blue sky",

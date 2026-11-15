@@ -61,5 +61,6 @@ export const sectors: { name: string; image: ImageKey }[] = [
   { name: 'Property & Construction', image: 'construction' },
   { name: 'Arts & Culture', image: 'gallery' },
   { name: 'Events & Production', image: 'media' },
+  { name: 'Pharmaceuticals', image: 'pharma' }, // added 15 Nov: named in the client's Home copy
   { name: 'Defence & Critical Infrastructure', image: 'defence' },
 ];
