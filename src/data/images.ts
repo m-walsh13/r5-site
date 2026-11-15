@@ -46,11 +46,6 @@ export const images = {
     alt: "The curved glass facade of a commercial office building",
     credit: "Kenrick Baksh", // https://unsplash.com/photos/white-and-blue-glass-walled-building-Wm8opOd-MDE
   },
-  accessControl: {
-    src: 'https://images.unsplash.com/photo-1636770192011-3df8d0c1436d',
-    alt: "A card reader mounted beside a secure steel door",
-    credit: "Caleb Wright", // https://unsplash.com/photos/a-close-up-of-a-metal-door-with-a-red-light-on-it-NEbllmrTUMQ
-  },
   gallery: {
     src: 'https://images.unsplash.com/photo-1735605917461-4c1b77a6616f',
     alt: "A gallery hung with valuable paintings",
@@ -95,6 +90,12 @@ export const images = {
     src: 'https://images.unsplash.com/photo-1761489798133-acc5e4decb30',
     alt: 'A dome CCTV camera on a lamp post beside a curved glass canopy, in black and white',
     credit: 'Unsplash', // https://unsplash.com/s/photos/security-camera-office-building
+  },
+  rooftopHorse: {
+    src: 'https://images.unsplash.com/photo-1692454006753-a274e8484fa7',
+    alt: 'A horse statue standing on top of a historic building against a cloudy sky',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/horse-statue-building
+    focus: '50% 35%',
   },
   rooftopDoberman: {
     src: 'https://images.unsplash.com/photo-1597222841668-7f835b620228',

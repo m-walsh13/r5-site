@@ -60,8 +60,8 @@ export const consulting: Service[] = [
       'Detection, escalation and response',
     ],
     closer: 'Better to find out with us.',
-    image: 'accessControl',
-    caption: 'Access points · tested, not assumed',
+    image: 'rooftopHorse',
+    caption: 'Access · tested, not assumed',
   },
   {
     id: 'corporate-investigations',
