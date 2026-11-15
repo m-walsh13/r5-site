@@ -18,6 +18,8 @@ export type Service = {
   closer?: string;
   image: ImageKey;
   caption: string;
+  /** Show the image as a 16:9 landscape instead of the default 4:5 portrait. */
+  landscape?: boolean;
 };
 
 export const consulting: Service[] = [
@@ -123,6 +125,7 @@ export const consulting: Service[] = [
     closer: 'Private should mean private.',
     image: 'tscmFly',
     caption: 'Boardrooms · swept, not assumed',
+    landscape: true, // the client's fly-on-the-wall image only works uncropped
   },
 ];
 
