@@ -10,6 +10,7 @@ import ContactBand from '../../components/ContactBand.astro';
 import { caseStudies, lineLabel, type CaseStudyEntry } from '../../data/caseStudies';
 import { consulting, securityOperations } from '../../data/services';
 import { site } from '../../data/site';
+import { images } from '../../data/images';
 
 export function getStaticPaths() {
   return caseStudies.map((item, i) => ({
@@ -20,6 +21,8 @@ export function getStaticPaths() {
 
 interface Props { item: CaseStudyEntry; next: CaseStudyEntry }
 const { item: c, next } = Astro.props;
+const bannerImage = images[c.image];
+const courtesy = 'courtesy' in bannerImage ? bannerImage.courtesy : undefined;
 
 const allServices = [
   ...consulting.map((s) => ({ ...s, path: '/consulting/' })),
@@ -68,6 +71,7 @@ const schema = [
       <figure class="art-figure media media--cut">
         <Img image={c.image} eager sizes="100vw" width={2000} height={900} />
       </figure>
+      {courtesy && <p class="art-credit micro">{courtesy}</p>}
     </div>
 
     <div class="container art-layout">
@@ -125,6 +129,7 @@ const schema = [
   .art-title { max-width: 18ch; }
   .art-standfirst { max-width: 40ch; margin-top: 20px; color: var(--r5-charcoal); font-weight: 500; }
   .art-figure { aspect-ratio: 21 / 9; margin: 0; }
+  .art-credit { margin-top: 12px; color: var(--r5-text-secondary); text-align: right; }
   .art-figure :global(img) { position: absolute; inset: 0; }
 
   .art-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; padding-block: var(--r5-section); }

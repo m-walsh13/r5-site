@@ -110,7 +110,7 @@ export const caseStudies: CaseStudyEntry[] = [
     sector: 'Arts & Culture',
     line: 'operations',
     services: ['guarding-asset-protection'],
-    image: 'gallery',
+    image: 'elizabethXiBauerGallery',
     sections: [
       {
         heading: 'The request',

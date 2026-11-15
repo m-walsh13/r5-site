@@ -6,6 +6,8 @@
 //  - Optional `focus`: where to anchor the crop (CSS object-position), for
 //    photos whose subject isn't central.
 //  - Optional `art: true`: a painting — shown in its own colours, no muting filter.
+//  - Optional `courtesy`: a credit line shown under the image where it's used as a
+//    case study banner (for photos supplied by a client's client).
 //  - Optional `logo: true`: logo contained and centred on a flat panel
 //    (`logoBg`, default soft white), no photo treatment — for client logos
 //    standing in for a photo.
@@ -109,13 +111,22 @@ export const images = {
     alt: 'The gilded figurehead of a sailing ship, with a Venetian bell tower in the distance',
     credit: 'Unsplash', // https://unsplash.com/s/photos/tall-ship-bow
   },
+  // From the gallery's own website (Exmouth Market space). CLIENT TO CONFIRM the gallery is
+  // happy for R5 to use it; no photographer credit is published on their site.
+  elizabethXiBauerGallery: {
+    src: '/images/site/elizabeth-xi-bauer-gallery',
+    alt: 'The Elizabeth Xi Bauer gallery front on Exmouth Market, London, with an exhibition visible through the windows',
+    credit: 'Elizabeth Xi Bauer',
+    courtesy: 'Elizabeth Xi Bauer, Exmouth Market, London. Image courtesy of Elizabeth Xi Bauer.',
+    local: { sm: 800, lg: 1500 },
+  },
   // Client's pick for Consultancy & Intelligence (main) and Security & Risk.
   // Only 798px wide — ASK CLIENT for the original / a higher-res frame.
   r5Consultancy: {
     src: '/images/site/r5-consultancy',
     alt: 'An R5 Global consultant in conversation, hands clasped beside a studio microphone, R5 patch on his jacket',
     credit: 'R5 Global',
-    local: { sm: 798, lg: 798 },
+    local: { sm: 800, lg: 1596 },
     focus: '50% 40%',
   },
   // Stand-in until there's a project photo. CLIENT TO CONFIRM logo permission.
