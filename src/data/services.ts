@@ -18,7 +18,7 @@ export type Service = {
   closer?: string;
   image: ImageKey;
   caption: string;
-  /** Show the image as a 16:9 landscape instead of the default 4:5 portrait. */
+  /** Show the image landscape (7:5) instead of the default 4:5 portrait. */
   landscape?: boolean;
 };
 

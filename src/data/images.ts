@@ -83,8 +83,8 @@ export const images = {
     src: '/images/site/tscm-fly-on-the-wall',
     alt: 'A boardroom table with a single fly on the wall behind it',
     credit: 'Supplied by R5 Global',
-    local: { sm: 800, lg: 1600 },
-    focus: '86% 45%', // the fly sits at the right edge; keep it in frame
+    local: { sm: 800, lg: 1257 },
+    focus: '82% 45%', // Myles' edit (smaller fly, tighter crop); keep the fly in frame
   },
   cctvPole: {
     src: 'https://images.unsplash.com/photo-1761489798133-acc5e4decb30',

@@ -52,14 +52,14 @@ const num = String(index + 1).padStart(2, '0');
   .svc__closer { font-weight: 600; padding-top: 4px; }
   .svc__figure { position: sticky; top: calc(var(--r5-header-h) + 72px); }
   .svc__media { aspect-ratio: 4 / 5; }
-  .svc__media--landscape { aspect-ratio: 16 / 9; }
+  .svc__media--landscape { aspect-ratio: 7 / 5; }
   .svc__media :global(img) { position: absolute; inset: 0; }
   @media (max-width: 900px) {
     .svc__main { grid-template-columns: 1fr; gap: 40px; }
     .svc--reverse .svc__copy { order: 0; }
     .svc__figure { position: static; }
     .svc__media { aspect-ratio: 16 / 11; }
-    .svc__media--landscape { aspect-ratio: 16 / 9; }
+    .svc__media--landscape { aspect-ratio: 7 / 5; }
   }
   @media (max-width: 560px) { .svc__list ul { grid-template-columns: 1fr; } }
 </style>
