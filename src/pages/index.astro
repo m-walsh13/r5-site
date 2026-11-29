@@ -73,8 +73,8 @@ const pillars = [
     <section class={`section pillar-intro ${p.band ? 'section--band pillar-intro--reverse' : ''}`} id={idx === 0 ? 'services' : undefined} aria-labelledby={`${p.key}-title`}>
       <div class="container pillar-intro__grid">
         <div class="pillar-intro__copy" data-reveal>
-          <h2 class="label-heading" id={`${p.key}-title`}>{p.intro.name}</h2>
-          <Exchange quote={p.intro.quote} size="lg">{p.intro.line}</Exchange>
+          <h2 class="h2" id={`${p.key}-title`}>{p.intro.name}</h2>
+          <Exchange quote={p.intro.quote} size="md">{p.intro.line}</Exchange>
           {p.intro.body.map((t) => <p class="body body-secondary">{t}</p>)}
           {p.intro.closer && <p class="pillar-intro__closer">{p.intro.closer}</p>}
         </div>

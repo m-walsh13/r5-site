@@ -270,3 +270,6 @@ a:hover .media img, .media--zoom:hover img { transform: scale(1.045); }
 }
 .on-dark .label-heading { color: var(--r5-w-70); }
 
+/* Client logos standing in for a photo: no grey panel behind them. */
+.media:has(img[data-logo]) { background: transparent; }
+

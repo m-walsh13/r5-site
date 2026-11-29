@@ -14,7 +14,7 @@ import { link } from '../lib/link';
 import ContactBand from '../components/ContactBand.astro';
 import Faqs from '../components/Faqs.astro';
 import Process from '../components/Process.astro';
-import Ring from '../components/Ring.astro';
+import HeroDial from '../components/HeroDial.astro';
 import Status from '../components/Status.astro';
 import Img from '../components/Img.astro';
 import { securityOperations } from '../data/services';
@@ -49,8 +49,7 @@ const schema = [
       <div class="always__grid" data-reveal>
         <article class="card always__deployed">
           <div class="always__ring">
-            <Ring image="londonDusk" sizes="(max-width: 900px) 70vw, 24vw">
-            </Ring>
+            <HeroDial />
           </div>
           <div class="always__copy">
             <Status />

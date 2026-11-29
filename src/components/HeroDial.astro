@@ -120,11 +120,20 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
   .sr-slider { position: absolute; inset: 12%; border-radius: 50%; pointer-events: none; }
   .sr-slider:focus-visible { outline: 2px solid var(--r5-accent); outline-offset: 6px; }
   @media (max-width: 900px) { .dial__read { right: 0; } }
+  /* On dark panels (contact band) */
+  :global(.on-dark) .dial__tick { stroke: var(--r5-w-45); opacity: 0.5; }
+  :global(.on-dark) .dial__tick--hour { stroke: var(--r5-w-45); opacity: 1; }
+  :global(.on-dark) .dial__label { fill: var(--r5-w-70); }
+  :global(.on-dark) .dial__track { stroke: var(--r5-w-45); opacity: 0.5; }
+  :global(.on-dark) .dial__arc { stroke: var(--r5-white); }
+  :global(.on-dark) .dial__read { background: var(--r5-charcoal); box-shadow: inset 0 0 0 1px var(--r5-w-45); }
+  :global(.on-dark) .dial__read b { color: var(--r5-white); }
 </style>
 
 <script>
-  const root = document.querySelector<HTMLElement>('[data-dial]');
-  if (root) {
+  // Every dial on the page (homepage hero, contact band, Security Operations,
+  // 404) runs independently.
+  document.querySelectorAll<HTMLElement>('[data-dial]').forEach((root) => {
     const svg = root.querySelector<SVGSVGElement>('[data-dial-svg]')!;
     const arc = root.querySelector<SVGPathElement>('[data-dial-arc]')!;
     const handle = root.querySelector<SVGGElement>('[data-dial-handle]')!;
@@ -360,5 +369,5 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
       };
       requestAnimationFrame(tick);
     }
-  }
+  });
 </script>

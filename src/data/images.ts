@@ -66,11 +66,6 @@ export const images = {
     alt: "The London skyline at dusk",
     credit: "Andrea De Santis", // https://unsplash.com/photos/a-view-of-a-city-at-sunset-with-boats-in-the-water-onNuFFz3L_E
   },
-  substation: {
-    src: 'https://images.unsplash.com/photo-1790994538837-6b20c2473b6d',
-    alt: "A secured gate in front of an electrical substation",
-    credit: "Unsplash", // https://unsplash.com/photos/a-chain-link-gate-with-geometric-metal-bars-in-front-of-an-electrical-substation
-  },
   // --- R5's own photography (client-supplied, Nov 2026) ---
   // --- Chosen by Myles from the image sketchbook, 14 Nov 2026 ---
   // Client's pick. 18th-century painting (public domain); larger copy supplied by Myles.
@@ -112,19 +107,27 @@ export const images = {
     alt: 'Security guards at the red-carpeted entrance of a grand building at night',
     credit: 'Unsplash', // https://unsplash.com/s/photos/doorman
   },
-  shipFigurehead: {
-    src: 'https://images.unsplash.com/photo-1793308523024-0c61b74555d5',
-    alt: 'The gilded figurehead of a sailing ship, with a Venetian bell tower in the distance',
-    credit: 'Unsplash', // https://unsplash.com/s/photos/tall-ship-bow
+  // --- 29 Nov: new images from Myles (Downloads/IMAGES NEW) ---
+  shipArtwork: {
+    src: '/images/site/ship-artwork',
+    alt: 'Sepia artwork of a ship\'s bow and anchor chain over a map of coastlines',
+    credit: 'Supplied by R5 Global',
+    local: { sm: 800, lg: 2000 },
+    focus: '50% 38%',
+    art: true,
   },
-  // From the gallery's own website (Exmouth Market space). CLIENT TO CONFIRM the gallery is
-  // happy for R5 to use it; no photographer credit is published on their site.
-  elizabethXiBauerGallery: {
-    src: '/images/site/elizabeth-xi-bauer-gallery',
-    alt: 'The Elizabeth Xi Bauer gallery front on Exmouth Market, London, with an exhibition visible through the windows',
-    credit: 'Elizabeth Xi Bauer',
-    courtesy: 'Elizabeth Xi Bauer, Exmouth Market, London. Image courtesy of Elizabeth Xi Bauer.',
-    local: { sm: 800, lg: 1500 },
+  r5SitePenTest: {
+    src: '/images/site/r5-site-pen-test',
+    alt: 'A secure site\'s perimeter railings at dusk, photographed from outside',
+    credit: 'R5 Global',
+    local: { sm: 800, lg: 2000 },
+  },
+  elizabethXiBauerOpening: {
+    src: '/images/site/elizabeth-xi-bauer-opening',
+    alt: 'Guests gathered outside the Elizabeth Xi Bauer gallery at an evening opening',
+    credit: 'Supplied by R5 Global',
+    local: { sm: 800, lg: 1380 },
+    focus: '50% 8%', // keep the gallery sign in the wide banner crop
   },
   // Client's pick for Consultancy & Intelligence (main) and Security & Risk.
   // Only 798px wide — ASK CLIENT for the original / a higher-res frame.
@@ -142,7 +145,7 @@ export const images = {
     credit: 'Raising Cane’s',
     local: { sm: 800, lg: 1280 },
     logo: true,
-    logoBg: 'var(--r5-charcoal)',
+    logoBg: 'transparent',
   },
   r5SecurityOperations: {
     src: '/images/site/r5-security-operations',

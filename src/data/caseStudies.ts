@@ -110,7 +110,7 @@ export const caseStudies: CaseStudyEntry[] = [
     sector: 'Arts & Culture',
     line: 'operations',
     services: ['guarding-asset-protection'],
-    image: 'elizabethXiBauerGallery',
+    image: 'elizabethXiBauerOpening',
     sections: [
       {
         heading: 'The request',
@@ -198,7 +198,7 @@ export const caseStudies: CaseStudyEntry[] = [
     sector: 'Defence & Critical Infrastructure',
     line: 'consulting',
     services: ['physical-penetration-testing', 'security-risk-consultancy'],
-    image: 'substation',
+    image: 'r5SitePenTest',
     sections: [
       {
         heading: 'The request',
@@ -243,7 +243,7 @@ export const caseStudies: CaseStudyEntry[] = [
     sector: 'International',
     line: 'consulting',
     services: ['corporate-investigations', 'intelligence-threat-monitoring'],
-    image: 'shipFigurehead',
+    image: 'shipArtwork',
     sections: [
       {
         heading: 'The request',
