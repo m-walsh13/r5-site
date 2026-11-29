@@ -27,7 +27,7 @@ export const caseStudies: CaseStudyEntry[] = [
     standfirst: 'Fast mobilisation. Hands-on leadership. Thorough preparation.',
     sector: 'Defence',
     line: 'operations',
-    services: ['guarding-asset-protection'],
+    services: ['guarding-property-security'],
     image: 'defence',
     sections: [
       {
@@ -109,7 +109,7 @@ export const caseStudies: CaseStudyEntry[] = [
     standfirst: 'Protecting the art. Preserving the experience.',
     sector: 'Arts & Culture',
     line: 'operations',
-    services: ['guarding-asset-protection'],
+    services: ['guarding-property-security'],
     image: 'elizabethXiBauerOpening',
     sections: [
       {
@@ -150,7 +150,7 @@ export const caseStudies: CaseStudyEntry[] = [
     standfirst: 'Strategic security expertise behind a major UK expansion.',
     sector: 'Retail & Hospitality',
     line: 'both',
-    services: ['security-risk-consultancy', 'guarding-asset-protection'],
+    services: ['security-risk-consultancy', 'guarding-property-security'],
     image: 'raisingCanesLogo',
     sections: [
       {

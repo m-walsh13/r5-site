@@ -131,15 +131,23 @@ export const consulting: Service[] = [
 
 export const securityOperations: Service[] = [
   {
-    id: 'guarding-asset-protection',
-    name: 'Guarding & Asset Protection',
-    short: 'Guarding',
+    // MERGED 29 Nov (client: Guarding and Property & Site were basically the
+    // same section). Built only from the client's own copy for both, in full,
+    // so he can cut it down. CLIENT TO EDIT: name, body (six paragraphs is too
+    // long), list and closer. His Property & Site closer was:
+    // "You've got plans for the place. We'll help protect them."
+    id: 'guarding-property-security',
+    name: 'Guarding & Property Security',
+    short: 'Guarding & property',
     quote: { text: 'A man is known by the company he keeps.', cite: 'Aesop' },
     line: 'We’re rather particular about ours.',
     body: [
       'We provide carefully selected SIA-licensed security officers to protect your people, premises and assets. Properly briefed, actively supervised and backed by R5’s leadership.',
       'People who notice what’s out of place, know how to welcome your visitors and can handle an awkward conversation without making it considerably more awkward.',
       'From a gallery reception to a sensitive site, we match the team to the setting, the risks and the way your business works.',
+      'Vacant, under construction or waiting to open — a property still needs looking after when there’s nobody making the tea.',
+      'We put practical protection in place around your site, its condition and the risks. That might mean security officers, CCTV and alarms, secure boarding or a combination that makes sense for the property.',
+      'We bring these measures together with monitoring and clear arrangements for responding when something needs attention. As the site changes, we help you adjust the protection around it.',
     ],
     listIntro: 'We can help with:',
     list: [
@@ -147,6 +155,10 @@ export const securityOperations: Service[] = [
       'Front-of-house security and access control',
       'Galleries and exhibitions',
       'SC-cleared personnel for sensitive environments',
+      'Vacant, construction and pre-opening sites',
+      'CCTV, intruder alarms and monitoring',
+      'Security boarding and doors',
+      'Site guarding and response coordination',
     ],
     closer: 'Good people. Good judgement. Fewer surprises.',
     image: 'r5GalleryGuarding',
@@ -175,26 +187,5 @@ export const securityOperations: Service[] = [
     closer: 'Your event. Our full attention.',
     image: 'nikeAfterDarkVenue',
     caption: 'Events & production · on schedule',
-  },
-  {
-    id: 'property-site-security',
-    name: 'Property & Site Security',
-    short: 'Property & site',
-    line: 'Empty doesn’t mean up for grabs.',
-    body: [
-      'Vacant, under construction or waiting to open — a property still needs looking after when there’s nobody making the tea.',
-      'We put practical protection in place around your site, its condition and the risks. That might mean security officers, CCTV and alarms, secure boarding or a combination that makes sense for the property.',
-      'We bring these measures together with monitoring and clear arrangements for responding when something needs attention. As the site changes, we help you adjust the protection around it.',
-    ],
-    listIntro: 'We can help with:',
-    list: [
-      'Vacant, construction and pre-opening sites',
-      'CCTV, intruder alarms and monitoring',
-      'Security boarding and doors',
-      'Site guarding and response coordination',
-    ],
-    closer: 'You’ve got plans for the place. We’ll help protect them.',
-    image: 'r5PropertySite',
-    caption: 'Sites · looked after, empty or not',
   },
 ];
