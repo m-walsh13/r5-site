@@ -1,41 +1,47 @@
-// The four time-of-day images behind the Home hero's 24-hour dial.
-// The dial crossfades between them as the hour changes.
+// What sits inside the Home hero's 24-hour dial.
 //
-// TO SWAP IN YOUR OWN IMAGES:
-//   1. Export four versions of the SAME framing (dawn, day, dusk, night),
-//      square, at least 1600 × 1600px, JPG or WebP, ~150–300KB each.
-//   2. Put them in public/images/hero/ (e.g. shad-thames-dawn.jpg).
-//   3. Change each `src` below to the file path, e.g. '/images/hero/shad-thames-dawn.jpg'.
+// NOW: a night-to-day timelapse of a Trafalgar Square lion with Big Ben behind
+// (Depositphotos 671048536, licensed by the client). The dial maps the time of
+// day onto the video: it plays forward through dawn and backward through dusk,
+// and holds on night or day in between. Dragging the dial scrubs the video.
 //
-// While all four point at the same photo, the dial simulates the lighting
-// instead (blue at night, warm at dusk). Once the images differ, it uses the
-// real photos and switches the simulation off.
+// The web file is public/video/hero-lion-timelapse.mp4: a square crop (lion +
+// Big Ben), 840px, no audio, a keyframe every 6 frames so scrubbing is smooth.
+// To re-make it from a new source video:
+//   ffmpeg -i SOURCE.mov -an -vf "crop=1080:1080:170:0,scale=840:840:flags=lanczos,format=yuv420p" \
+//     -c:v libx264 -preset slow -crf 27 -g 6 -keyint_min 6 -sc_threshold 0 \
+//     -movflags +faststart -tag:v avc1 public/video/hero-lion-timelapse.mp4
 
-export type HeroTime = {
-  /** Hour this image is at its fullest (0–24). */
-  hour: number;
-  label: string;
+export type HeroVideo = {
   src: string;
-  alt: string;
+  poster: string;
+  label: string;
+  /**
+   * Where the video sits at each hour: [hour (0–24), progress (0 = first frame,
+   * night; 1 = last frame, day)]. Between keys the dial moves through the video
+   * in a straight line; equal progress either side means it holds.
+   */
+  keys: [number, number][];
 };
 
+export const heroVideo: HeroVideo = {
+  src: '/video/hero-lion-timelapse.mp4',
+  poster: '/video/hero-lion-day.webp',
+  label: 'A Trafalgar Square lion with Big Ben behind it, moving from night to day',
+  keys: [
+    [0, 0], //      night
+    [4.5, 0], //    night holds until 04:30
+    [9, 1], //      dawn: video plays forward, full day by 09:00
+    [16, 1], //     day holds until 16:00
+    [21, 0], //     dusk: video plays backward, night by 21:00
+    [24, 0], //     night
+  ],
+};
+
+// --- Previous version (kept for reference): one still photo, re-lit by CSS. ---
+// Used only if `heroVideo` above is removed.
+export type HeroTime = { hour: number; label: string; src: string; alt: string };
 const BASE = 'https://images.unsplash.com/photo-1753699298279-6c58a0691535'; // Shad Thames, Bermondsey
-
-// Each image appears twice where it should HOLD (e.g. night stays night from
-// 21:00 to 04:30); between holds the dial crossfades to the next image.
-const dawn = { label: 'Dawn', src: BASE, alt: 'Shad Thames, with its iron walkways overhead, at dawn' };
-const day = { label: 'Day', src: BASE, alt: 'Shad Thames, with its iron walkways overhead, by day' };
-const dusk = { label: 'Dusk', src: BASE, alt: 'Shad Thames, with its iron walkways overhead, at dusk' };
-const night = { label: 'Night', src: BASE, alt: 'Shad Thames, with its iron walkways overhead, at night' };
-
-export const heroTimes: HeroTime[] = [
-  { hour: 4.5, ...night },
-  { hour: 6.5, ...dawn },
-  { hour: 9, ...day },
-  { hour: 16, ...day },
-  { hour: 18.5, ...dusk },
-  { hour: 21, ...night },
-];
-
-/** True while every slot uses the same photo — the dial then simulates the lighting. */
-export const simulateLighting = new Set(heroTimes.map((t) => t.src)).size === 1;
+const still = { label: 'Shad Thames', src: BASE, alt: 'Shad Thames, with its iron walkways overhead' };
+export const heroTimes: HeroTime[] = [{ hour: 0, ...still }];
+export const simulateLighting = true;

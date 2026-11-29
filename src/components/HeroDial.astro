@@ -1,14 +1,14 @@
 ---
 // The 24-hour dial — the ring as a clock face for the Home hero.
-// Cycles slowly through a full day on its own (draggable at any point) and
-// crossfades between four time-of-day images
-// (src/data/heroDial.ts). While those are all the same photo, it simulates
-// the lighting on that one image instead.
+// Cycles slowly through a full day on its own (draggable at any point).
+// Inside it: a night-to-day timelapse video mapped to the hour (forward
+// through dawn, backward through dusk; src/data/heroDial.ts). Without a video
+// it falls back to one photo re-lit by CSS.
 // Drag the orange point (or use arrow keys) to scrub through the day; the
 // cycle carries on from there when released. Hour labels sit OUTSIDE the
 // ring (compass logic) so it never reads as a target.
 import { link } from '../lib/link';
-import { heroTimes, simulateLighting } from '../data/heroDial';
+import { heroTimes, simulateLighting, heroVideo } from '../data/heroDial';
 
 // Remote (Unsplash) images get a responsive srcset; local files are used as-is.
 const srcFor = (src: string, w: number) => (src.startsWith('http') ? `${src}?auto=format&fit=crop&w=${w}&h=${w}&q=70` : link(src));
@@ -32,10 +32,22 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
   return { t, x: f(C + r * Math.sin(a)), y: f(C - r * Math.cos(a) + 3) };
 });
 ---
-<div class="dial" data-dial data-simulate={simulateLighting ? '' : undefined} data-times={JSON.stringify(heroTimes.map((t) => ({ hour: t.hour, src: t.src })))}>
+<div class="dial" data-dial data-simulate={!heroVideo && simulateLighting ? '' : undefined} data-times={JSON.stringify(heroTimes.map((t) => ({ hour: t.hour, src: t.src })))} data-video-keys={heroVideo ? JSON.stringify(heroVideo.keys) : undefined}>
   <div class="dial__photo">
     <div class="dial__img" data-dial-img>
-      {layers.map((t, i) => (
+      {heroVideo ? (
+        <video
+          src={link(heroVideo.src)}
+          poster={link(heroVideo.poster)}
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-label={heroVideo.label}
+          data-dial-video
+        ></video>
+      ) : layers.map((t, i) => (
         <img
           src={srcFor(t.src, 1200)}
           srcset={srcsetFor(t.src)}
@@ -80,7 +92,7 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
   .dial { position: relative; aspect-ratio: 1; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
   .dial__photo { position: absolute; inset: 12%; border-radius: 50%; overflow: hidden; background: var(--r5-c-06); isolation: isolate; }
   .dial__photo > div { position: absolute; inset: 0; }
-  .dial__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dial__img img, .dial__img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .dial__tint { mix-blend-mode: multiply; }
   .dial__warm { mix-blend-mode: soft-light; }
   .dial__glow { background: radial-gradient(circle at 50% 40%, transparent 35%, rgba(20, 28, 60, 0.45) 100%); opacity: 0; }
@@ -168,7 +180,39 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
       });
     };
 
+    // Video: map the hour to a point in the timelapse and seek there. Seeks are
+    // chained (one at a time, always to the latest target) so dragging fast
+    // never queues up stale frames.
+    const video = root.querySelector<HTMLVideoElement>('[data-dial-video]');
+    const vkeys = JSON.parse(root.dataset.videoKeys || '[]') as [number, number][];
+    let vTarget = 0;
+    let vSeeking = false;
+    const seek = () => {
+      if (!video || vSeeking || !video.duration) return;
+      const t = vTarget * Math.max(0, video.duration - 0.05);
+      if (Math.abs(video.currentTime - t) < 1 / 60) return;
+      vSeeking = true;
+      video.currentTime = t;
+    };
+    if (video) {
+      video.muted = true;
+      video.addEventListener('seeked', () => { vSeeking = false; seek(); });
+      video.addEventListener('loadedmetadata', seek);
+      video.addEventListener('loadeddata', seek);
+      // Some mobile browsers only fetch frames after a play(); muted inline play is allowed.
+      video.play().then(() => { video.pause(); seek(); }).catch(() => {});
+    }
+    const videoAt = (mins: number) => {
+      const h = (mins / 60) % 24;
+      let i = 0;
+      while (i < vkeys.length - 2 && h > vkeys[i + 1][0]) i++;
+      const [h0, p0] = vkeys[i], [h1, p1] = vkeys[i + 1];
+      vTarget = lerp(p0, p1, Math.min(1, Math.max(0, (h - h0) / (h1 - h0))));
+      seek();
+    };
+
     const light = (mins: number) => {
+      if (video) { videoAt(mins); return; }
       if (!simulate) { crossfade(mins); return; }
       const h = (mins / 60) % 24;
       let i = 0;
