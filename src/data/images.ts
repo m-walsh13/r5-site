@@ -86,11 +86,12 @@ export const images = {
     local: { sm: 800, lg: 1257 },
     focus: '82% 45%', // Myles' edit (smaller fly, tighter crop); keep the fly in frame
   },
-  rooftopHorse: {
-    src: 'https://images.unsplash.com/photo-1692454006753-a274e8484fa7',
-    alt: 'A horse statue standing on top of a historic building against a cloudy sky',
-    credit: 'Unsplash', // https://unsplash.com/s/photos/horse-statue-building
-    focus: '50% 35%',
+  trojanHorse: {
+    src: '/images/site/trojan-horse',
+    alt: 'The wooden Trojan horse replica at Troy, seen from below against a blue sky',
+    credit: 'Unsplash', // https://unsplash.com/s/photos/trojan-horse
+    local: { sm: 800, lg: 1333 },
+    focus: '55% 40%',
   },
   rooftopDoberman: {
     src: 'https://images.unsplash.com/photo-1597222841668-7f835b620228',

@@ -62,7 +62,7 @@ export const consulting: Service[] = [
       'Detection, escalation and response',
     ],
     closer: 'Better to find out with us.',
-    image: 'rooftopHorse',
+    image: 'trojanHorse',
     caption: 'Access · tested, not assumed',
   },
   {
