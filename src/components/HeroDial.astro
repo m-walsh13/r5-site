@@ -90,9 +90,11 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
 
 <style>
   .dial { position: relative; aspect-ratio: 1; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .dial__photo { position: absolute; inset: 12%; border-radius: 50%; overflow: hidden; background: var(--r5-c-06); isolation: isolate; }
+  /* The circle is enforced three ways: Safari ignores a parent's rounded overflow for <video>. */
+  .dial__photo { position: absolute; inset: 12%; border-radius: 50%; overflow: hidden; background: var(--r5-c-06); isolation: isolate; clip-path: circle(50% at 50% 50%); -webkit-mask-image: -webkit-radial-gradient(white, black); transform: translateZ(0); }
   .dial__photo > div { position: absolute; inset: 0; }
   .dial__img img, .dial__img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dial__img video { border-radius: 50%; clip-path: circle(50% at 50% 50%); background: var(--r5-c-06); }
   .dial__tint { mix-blend-mode: multiply; }
   .dial__warm { mix-blend-mode: soft-light; }
   .dial__glow { background: radial-gradient(circle at 50% 40%, transparent 35%, rgba(20, 28, 60, 0.45) 100%); opacity: 0; }
