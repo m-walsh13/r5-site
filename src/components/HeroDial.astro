@@ -193,11 +193,16 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
     // there-and-back takes. 0.12 of 15.5s ≈ 1.9s of footage over 7 seconds.
     const DRIFT = 0.12;
     const DRIFT_MS = 7000;
+    let seekStarted = 0;
     const seek = () => {
-      if (!video || vSeeking || !video.duration) return;
+      if (!video || !video.duration) return;
+      // Watchdog: some browsers (Safari) occasionally never report a seek as
+      // finished; don't let that freeze the video.
+      if (vSeeking && performance.now() - seekStarted < 300) return;
       const t = vTarget * Math.max(0, video.duration - 0.05);
-      if (Math.abs(video.currentTime - t) < 1 / 60) return;
+      if (Math.abs(video.currentTime - t) < 1 / 60) { vSeeking = false; return; }
       vSeeking = true;
+      seekStarted = performance.now();
       video.currentTime = t;
     };
     if (video) {
@@ -248,7 +253,7 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
     // starting from the real London time. Grabbing it pauses the cycle; on
     // release it carries on from wherever it was left.
     const CYCLE_MS = 60_000;
-    const RESUME_MS = 1500;
+    const RESUME_MS = 700;
     let mins = londonMins();
     let scrubbing = false;
     let resumeTimer = 0;
@@ -285,10 +290,38 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
       }, RESUME_MS);
     };
 
-    svg.addEventListener('pointerdown', (e) => { preview(); mins = fromPointer(e); draw(mins); svg.setPointerCapture(e.pointerId); });
-    svg.addEventListener('pointermove', (e) => { if (scrubbing && svg.hasPointerCapture(e.pointerId)) { mins = fromPointer(e); draw(mins); } });
-    svg.addEventListener('pointerup', resume);
-    svg.addEventListener('pointercancel', resume);
+    // Dragging: follow the pointer on the whole window (so it keeps working if
+    // the pointer leaves the circle), and always let go on up, cancel, lost
+    // capture or the window losing focus — the cycle can never get stuck.
+    let dragId: number | null = null;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerId !== dragId) return;
+      e.preventDefault();
+      mins = fromPointer(e);
+      draw(mins);
+    };
+    const endDrag = (e?: PointerEvent) => {
+      if (dragId === null || (e && e.pointerId !== dragId)) return;
+      dragId = null;
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
+      resume();
+    };
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      e.preventDefault();
+      dragId = e.pointerId;
+      preview();
+      mins = fromPointer(e);
+      draw(mins);
+      try { svg.setPointerCapture(e.pointerId); } catch { /* not supported: window listeners cover it */ }
+      window.addEventListener('pointermove', onMove, { passive: false });
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+    });
+    svg.addEventListener('lostpointercapture', (e) => endDrag(e));
+    window.addEventListener('blur', () => endDrag());
     slider.addEventListener('keydown', (e) => {
       const step = ({ ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 60, PageDown: -60 } as Record<string, number>)[e.key];
       if (!step) return;
@@ -314,9 +347,14 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
       const tick = (t: number) => {
         const dt = Math.min(100, t - last);
         last = t;
-        if (visible && !scrubbing) {
-          mins = (mins + (dt / CYCLE_MS) * 1440) % 1440;
-          draw(mins);
+        if (visible) {
+          if (!scrubbing) {
+            mins = (mins + (dt / CYCLE_MS) * 1440) % 1440;
+            draw(mins);
+          } else {
+            // Held still mid-drag: keep the video alive (hold drift, pending seeks).
+            light(mins);
+          }
         }
         requestAnimationFrame(tick);
       };

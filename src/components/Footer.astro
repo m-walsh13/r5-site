@@ -87,7 +87,10 @@ const year = new Date().getFullYear();
     .site-footer__badge-lg { display: none; }
     .site-footer__badge-sm { display: block; }
     .site-footer__cols .site-footer__svc { display: none; }
-    .site-footer__cols { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+    .site-footer__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 16px; }
+    /* Narrowest phones (320px): let long lines (status, email) wrap instead of widening the page. */
+    .site-footer__cols > * { min-width: 0; }
+    .site-footer__cols li, .site-footer__cols a, .site-footer__cols span { overflow-wrap: anywhere; white-space: normal; }
     .site-footer__cols .label { margin-bottom: 10px; }
     .site-footer__bottom { flex-direction: column; }
   }

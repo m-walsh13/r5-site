@@ -167,13 +167,15 @@ const lines = [
     .ahero__grid { grid-template-columns: 1fr; gap: 28px; }
     .ahero__media { aspect-ratio: 4 / 3; }
     .ahero__patch { width: 120px; right: 16px; bottom: -44px; }
-    .ahero__facts { grid-template-columns: 1fr 1fr; margin-top: 96px; }
+    .ahero__facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 96px; }
+    .ahero__facts dd { overflow-wrap: anywhere; }
     .ahero__facts div:nth-child(3) { padding-left: 0; border-left: 0; }
     .lines { grid-template-columns: 1fr; }
     .people { gap: 16px; }
     .people > li { flex-basis: calc(50% - 8px); }
   }
   @media (max-width: 560px) {
+    .ahero__facts dd { font-size: 17px; }
     .line { grid-template-columns: 1fr; }
     .line__media { width: 120px; }
     .line__body { padding: 0 8px 8px; }
