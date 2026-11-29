@@ -273,3 +273,7 @@ a:hover .media img, .media--zoom:hover img { transform: scale(1.045); }
 /* Client logos standing in for a photo: no grey panel behind them. */
 .media:has(img[data-logo]) { background: transparent; }
 
+/* Images with a separate phone crop (`focusSm` in images.ts). */
+img[data-focus-sm] { object-position: var(--focus); }
+@media (max-width: 900px) { img[data-focus-sm] { object-position: var(--focus-sm); } }
+

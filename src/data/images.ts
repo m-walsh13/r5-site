@@ -5,6 +5,7 @@
 //    their real widths in `local`.
 //  - Optional `focus`: where to anchor the crop (CSS object-position), for
 //    photos whose subject isn't central.
+//  - Optional `focusSm`: a different crop for phones, where frames go landscape.
 //  - Optional `art: true`: a painting — shown in its own colours, no muting filter.
 //  - Optional `courtesy`: a credit line shown under the image where it's used as a
 //    case study banner (for photos supplied by a client's client).
@@ -91,7 +92,8 @@ export const images = {
     alt: 'The wooden Trojan horse replica at Troy, seen from below against a blue sky',
     credit: 'Unsplash', // https://unsplash.com/s/photos/trojan-horse
     local: { sm: 800, lg: 1333 },
-    focus: '55% 40%',
+    focus: '55% 92%', // low crop: keeps the building behind the horse in frame
+    focusSm: '55% 42%', // phones (landscape frame): keep the head instead
   },
   rooftopDoberman: {
     src: 'https://images.unsplash.com/photo-1597222841668-7f835b620228',

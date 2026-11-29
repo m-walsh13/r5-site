@@ -16,12 +16,17 @@ const { image, sizes = '(max-width: 820px) 100vw, 50vw', eager = false, width = 
 const img = images[image];
 const local = 'local' in img ? img.local : null;
 const focus = 'focus' in img ? img.focus : undefined;
+// Optional phone crop (frames go landscape below 900px).
+const focusSm = 'focusSm' in img ? img.focusSm : undefined;
 const logo = 'logo' in img && img.logo;
 const logoBg = 'logoBg' in img ? img.logoBg : 'var(--r5-white)';
 // Logos: contained with breathing room on a flat panel, no photo filter.
 const style = logo
   ? `object-fit: contain; padding: 12% 18%; background: ${logoBg}; filter: none;`
-  : [focus ? `object-position: ${focus}` : '', 'art' in img && img.art ? 'filter: none' : ''].filter(Boolean).join('; ') || undefined;
+  : [
+      focusSm ? `--focus: ${focus ?? '50% 50%'}; --focus-sm: ${focusSm}` : focus ? `object-position: ${focus}` : '',
+      'art' in img && img.art ? 'filter: none' : '',
+    ].filter(Boolean).join('; ') || undefined;
 const widths = [480, 800, 1200, 1600, 2000];
 const url = (w: number) => `${img.src}?auto=format&fit=crop&w=${w}&q=68`;
 const src = local ? link(`${img.src}-lg.webp`) : url(1200);
@@ -42,4 +47,5 @@ const srcset = local
   class={className}
   style={style}
   data-logo={logo ? '' : undefined}
+  data-focus-sm={focusSm ? '' : undefined}
 />
