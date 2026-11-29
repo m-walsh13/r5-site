@@ -6,10 +6,10 @@
 // and holds on night or day in between. Dragging the dial scrubs the video.
 //
 // The web file is public/video/hero-lion-timelapse.mp4: a square crop (lion +
-// Big Ben), 840px, no audio, a keyframe every 6 frames so scrubbing is smooth.
+// Big Ben), 720px, 24fps, no audio, a keyframe every 10 frames: ~0.9MB.
 // To re-make it from a new source video:
-//   ffmpeg -i SOURCE.mov -an -vf "crop=1080:1080:230:0,scale=840:840:flags=lanczos,format=yuv420p" \
-//     -c:v libx264 -preset slow -crf 27 -g 6 -keyint_min 6 -sc_threshold 0 \
+//   ffmpeg -i SOURCE.mov -an -vf "crop=1080:1080:230:0,fps=24,scale=720:720:flags=lanczos,format=yuv420p" \
+//     -c:v libx264 -preset slow -crf 30 -g 10 -keyint_min 10 -sc_threshold 0 \
 //     -movflags +faststart -tag:v avc1 public/video/hero-lion-timelapse.mp4
 
 export type HeroVideo = {

@@ -41,7 +41,7 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
           poster={link(heroVideo.poster)}
           muted
           playsinline
-          preload="auto"
+          preload="none"
           disablepictureinpicture
           disableremoteplayback
           aria-label={heroVideo.label}
@@ -219,8 +219,16 @@ const labels = [['00', 0], ['06', 90], ['12', 180], ['18', 270]].map(([t, deg]) 
       video.addEventListener('seeked', () => { vSeeking = false; seek(); });
       video.addEventListener('loadedmetadata', seek);
       video.addEventListener('loadeddata', seek);
-      // Some mobile browsers only fetch frames after a play(); muted inline play is allowed.
-      video.play().then(() => { video.pause(); seek(); }).catch(() => {});
+      // Only download the video once this dial is near the screen (it appears
+      // on every page in the contact band). The poster shows until then.
+      const start = () => {
+        video.preload = 'auto';
+        video.load();
+        // Some mobile browsers only fetch frames after a play(); muted inline play is allowed.
+        video.play().then(() => { video.pause(); seek(); }).catch(() => {});
+      };
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); start(); } }, { rootMargin: '300px' });
+      near.observe(root);
     }
     const videoAt = (mins: number) => {
       const h = (mins / 60) % 24;
