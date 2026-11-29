@@ -102,11 +102,6 @@ export const images = {
     alt: 'A Doberman keeping watch from the top of a white wall against a blue sky',
     credit: 'Unsplash', // https://unsplash.com/s/photos/doberman-sitting
   },
-  grandEntrance: {
-    src: 'https://images.unsplash.com/photo-1779764372293-d2b99883cb45',
-    alt: 'Security guards at the red-carpeted entrance of a grand building at night',
-    credit: 'Unsplash', // https://unsplash.com/s/photos/doorman
-  },
   // --- 29 Nov: new images from Myles (Downloads/IMAGES NEW) ---
   shipArtwork: {
     src: '/images/site/ship-artwork',
@@ -128,6 +123,13 @@ export const images = {
     credit: 'Supplied by R5 Global',
     local: { sm: 800, lg: 1380 },
     focus: '50% 8%', // keep the gallery sign in the wide banner crop
+  },
+  r5GalleryGuarding: {
+    src: '/images/site/r5-gallery-guarding',
+    alt: 'Three R5 security officers in dark suits standing in a white gallery space',
+    credit: 'R5 Global',
+    local: { sm: 800, lg: 1182 },
+    focus: '50% 40%',
   },
   // Client's pick for Consultancy & Intelligence (main) and Security & Risk.
   // Only 798px wide — ASK CLIENT for the original / a higher-res frame.

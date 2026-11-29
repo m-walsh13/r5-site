@@ -149,7 +149,7 @@ export const securityOperations: Service[] = [
       'SC-cleared personnel for sensitive environments',
     ],
     closer: 'Good people. Good judgement. Fewer surprises.',
-    image: 'grandEntrance',
+    image: 'r5GalleryGuarding',
     caption: 'Front of house · first impression, first line',
   },
   {
