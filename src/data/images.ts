@@ -86,11 +86,6 @@ export const images = {
     local: { sm: 800, lg: 1257 },
     focus: '82% 45%', // Myles' edit (smaller fly, tighter crop); keep the fly in frame
   },
-  cctvPole: {
-    src: 'https://images.unsplash.com/photo-1761489798133-acc5e4decb30',
-    alt: 'A dome CCTV camera on a lamp post beside a curved glass canopy, in black and white',
-    credit: 'Unsplash', // https://unsplash.com/s/photos/security-camera-office-building
-  },
   rooftopHorse: {
     src: 'https://images.unsplash.com/photo-1692454006753-a274e8484fa7',
     alt: 'A horse statue standing on top of a historic building against a cloudy sky',
@@ -160,7 +155,9 @@ export const images = {
     alt: 'An R5 Global security officer standing in the doorway of a brick building',
     credit: 'R5 Global',
     local: { sm: 800, lg: 1600 },
-    focus: '18% 50%',
+    // He stands at the far left of a wide photo: anchor the crop on the left
+    // edge so the tall 4:5 service frame keeps him and the doorway.
+    focus: '0% 50%',
   },
   nikeAfterDarkVenue: {
     src: '/images/site/nike-after-dark-venue',

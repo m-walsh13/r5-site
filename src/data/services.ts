@@ -41,7 +41,7 @@ export const consulting: Service[] = [
       'Security policies, procedures and outsourced management',
       'Licensing support',
     ],
-    image: 'cctvPole',
+    image: 'r5PropertySite',
     caption: 'Premises · what’s working, where the gaps are',
   },
   {
