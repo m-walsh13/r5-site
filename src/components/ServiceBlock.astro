@@ -2,7 +2,7 @@
 // One service, as an on-page section, in the client's structure:
 // quote → line → body → list → closer. H2 = service name, id = anchor (SEO).
 import Img from './Img.astro';
-import Quote from './Quote.astro';
+import Exchange from './Exchange.astro';
 import type { Service } from '../data/services';
 interface Props { service: Service; index: number; line: string; reverse?: boolean }
 const { service: s, index, line, reverse = false } = Astro.props;
@@ -12,10 +12,8 @@ const num = String(index + 1).padStart(2, '0');
   <div class="container">
     <div class="svc__main">
       <div class="svc__copy" data-reveal>
-        <p class="label"><span class="muted">{line} /</span> <span class="accent">{num}</span></p>
-        <h2 class="h2" id={`${s.id}-title`}>{s.name}</h2>
-        {s.quote && <Quote quote={s.quote} />}
-        <p class="svc__line">{s.line}</p>
+        <h2 class="label-heading" id={`${s.id}-title`}><span class="accent">{num}</span> · {s.name}</h2>
+        {s.quote ? <Exchange quote={s.quote} size="lg">{s.line}</Exchange> : <p class="svc__line">{s.line}</p>}
         {s.body.map((p) => <p class="body body-secondary">{p}</p>)}
         <div class="svc__list">
           <p class="micro muted">{s.listIntro}</p>
@@ -42,7 +40,8 @@ const num = String(index + 1).padStart(2, '0');
   .svc__copy { position: relative; display: grid; gap: 18px; align-content: start; }
   .svc__copy .h2 { max-width: 18ch; }
   .svc__copy :global(.quote) { margin: 6px 0 4px; }
-  .svc__line { font-size: var(--r5-lead); line-height: 1.45; font-weight: 600; max-width: 32ch; }
+  /* Services without a quote: the line takes the reply's size so every section has the same weight. */
+  .svc__line { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; max-width: 22ch; text-wrap: balance; }
   .svc__copy .body { max-width: 62ch; }
   .svc__list { display: grid; gap: 14px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--r5-border); }
   .svc__list ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }

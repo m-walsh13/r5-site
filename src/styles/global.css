@@ -260,3 +260,13 @@ a:hover .media img, .media--zoom:hover img { transform: scale(1.045); }
   .ring-orbit { animation: none; }
   .card--link { transition: none; }
 }
+
+/* A section's name set as a small label above the quote-and-reply (still the
+   real heading for SEO and screen readers). Used where the quote and R5's reply
+   carry the section visually. */
+.label-heading {
+  margin: 0; font-family: var(--r5-mono); font-size: 12px; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--r5-text-secondary);
+}
+.on-dark .label-heading { color: var(--r5-w-70); }
+

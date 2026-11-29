@@ -1,0 +1,46 @@
+---
+// The client's quote-and-reply device: the classical quote, who said it, then
+// R5's reply. Quote and reply are set at the same size so they read as one
+// exchange (quote in regular grey, reply in bold charcoal). The attribution
+// sits tight under the quote, with more room before the reply, so it clearly
+// belongs to the quote. The reply goes in the slot and can be any heading level.
+import type { Quote } from '../data/services';
+interface Props {
+  quote: Quote;
+  size?: 'xl' | 'lg' | 'md' | 'sm';
+  as?: 'h1' | 'h2' | 'h3' | 'p';
+  id?: string;
+  class?: string;
+  replyClass?: string;
+}
+const { quote, size = 'md', as: Tag = 'p', id, class: className = '', replyClass = '' } = Astro.props;
+---
+<div class={`ex ex--${size} ${className}`}>
+  <figure class="ex__quote">
+    <blockquote><p>“{quote.text}”</p></blockquote>
+    <figcaption>{quote.cite}</figcaption>
+  </figure>
+  <Tag class={`ex__reply ${replyClass}`} id={id}><slot /></Tag>
+</div>
+
+<style>
+  .ex { display: grid; justify-items: start; }
+  .ex__quote { margin: 0; }
+  .ex__quote blockquote { margin: 0; }
+  .ex__quote p, .ex__reply { font-size: var(--ex-size); line-height: var(--ex-lh); letter-spacing: var(--ex-ls); text-wrap: balance; margin: 0; }
+  .ex__quote p { font-weight: 400; color: var(--r5-text-secondary); max-width: var(--ex-measure); }
+  .ex__reply { font-weight: 600; color: var(--r5-charcoal); max-width: var(--ex-measure); }
+  .ex__quote figcaption {
+    margin: var(--ex-cite-gap) 0 var(--ex-reply-gap);
+    font: 400 11px/1.3 var(--r5-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--r5-text-secondary);
+  }
+  .ex__quote figcaption::before { content: '— '; }
+
+  .ex--xl { --ex-size: clamp(30px, 3.9vw, 54px); --ex-lh: 1.06; --ex-ls: -0.025em; --ex-measure: 17ch; --ex-cite-gap: 14px; --ex-reply-gap: 22px; }
+  .ex--lg { --ex-size: clamp(26px, 3vw, 40px); --ex-lh: 1.1; --ex-ls: -0.02em; --ex-measure: 22ch; --ex-cite-gap: 12px; --ex-reply-gap: 18px; }
+  .ex--md { --ex-size: clamp(22px, 2.2vw, 28px); --ex-lh: 1.2; --ex-ls: -0.015em; --ex-measure: 26ch; --ex-cite-gap: 10px; --ex-reply-gap: 16px; }
+  .ex--sm { --ex-size: 19px; --ex-lh: 1.3; --ex-ls: -0.01em; --ex-measure: 30ch; --ex-cite-gap: 8px; --ex-reply-gap: 12px; }
+
+  :global(.on-dark) .ex__quote p, :global(.on-dark) .ex__quote figcaption { color: var(--r5-w-70); }
+  :global(.on-dark) .ex__reply { color: var(--r5-white); }
+</style>

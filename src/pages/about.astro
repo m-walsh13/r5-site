@@ -9,7 +9,7 @@ import Accreditations from '../components/Accreditations.astro';
 import Reviews from '../components/Reviews.astro';
 import CutRule from '../components/CutRule.astro';
 import Logo from '../components/Logo.astro';
-import Quote from '../components/Quote.astro';
+import Exchange from '../components/Exchange.astro';
 import { about, consultingIntro, operationsIntro } from '../data/pages';
 import { consulting, securityOperations } from '../data/services';
 import { breadcrumbSchema } from '../data/schema';
@@ -71,8 +71,7 @@ const lines = [
             <div class="line__body">
               <span class="label accent">{String(l.count).padStart(2, '0')} services</span>
               <h3 class="h3">{l.label}</h3>
-              <Quote quote={l.quote} />
-              <p class="line__line">{l.line}</p>
+              <Exchange quote={l.quote} size="sm">{l.line}</Exchange>
               <p class="body body-secondary">{l.text}</p>
               <span class="r5-link"><span>Explore {l.label}</span></span>
             </div>
@@ -153,7 +152,6 @@ const lines = [
   .line__body { display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 16px 0; }
   .line__body .r5-link { margin-top: auto; padding-top: 8px; }
   .line__body :global(.quote) { margin: 4px 0; }
-  .line__line { font-weight: 600; }
 
   /* Three across on desktop (5 people = 3 + 2); a short last row sits on the left, lined up with the columns above. */
   .people { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 24px; }

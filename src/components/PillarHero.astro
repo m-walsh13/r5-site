@@ -4,7 +4,7 @@ import { link } from '../lib/link';
 // (placement note: "use the overview and numbered menu as the page opening").
 import Button from './Button.astro';
 import Img from './Img.astro';
-import Quote from './Quote.astro';
+import Exchange from './Exchange.astro';
 import type { Service } from '../data/services';
 import type { ImageKey } from '../data/images';
 import type { Pillar } from '../data/pages';
@@ -28,8 +28,7 @@ const count = String(services.length).padStart(2, '0');
     <div class="phero__top">
       <div class="phero__copy">
         <h1 class="h1 phero__title" id="page-title">{pillar.name}</h1>
-        <Quote quote={pillar.quote} class="phero__quote" />
-        <p class="lead phero__lead">{pillar.line}</p>
+        <Exchange quote={pillar.quote} size="md" class="phero__quote">{pillar.line}</Exchange>
         <div class="btn-row phero__cta">
           <Button href={link(`/contact/?line=${line}#enquiry`)}>{contactCta.cta}</Button>
           <Button href="#services-index" variant="ghost">See the services</Button>
@@ -76,11 +75,9 @@ const count = String(services.length).padStart(2, '0');
   .phero__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
   .phero__copy { display: grid; gap: 28px; justify-items: start; padding-bottom: 24px; }
   .phero__title { max-width: 14ch; }
-  .phero__lead { max-width: 30ch; color: var(--r5-charcoal); font-weight: 600; }
   .phero__closer { font-weight: 600; }
-  .phero__title, .phero__copy :global(.phero__quote), .phero__lead, .phero__cta { animation: phero-up 900ms var(--r5-ease-out) both; }
+  .phero__title, .phero__copy :global(.phero__quote), .phero__cta { animation: phero-up 900ms var(--r5-ease-out) both; }
   .phero__copy :global(.phero__quote) { animation-delay: 80ms; }
-  .phero__lead { animation-delay: 200ms; }
   .phero__cta { animation-delay: 320ms; }
   .phero__figure { position: relative; animation: phero-in 1200ms var(--r5-ease-out) 120ms both; }
   .phero__media { aspect-ratio: 5 / 6; }
@@ -125,6 +122,6 @@ const count = String(services.length).padStart(2, '0');
     .phero__index-name { font-size: 17px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .phero__title, .phero__copy :global(.phero__quote), .phero__lead, .phero__cta, .phero__figure { animation: none; }
+    .phero__title, .phero__copy :global(.phero__quote), .phero__cta, .phero__figure { animation: none; }
   }
 </style>

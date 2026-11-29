@@ -10,7 +10,7 @@ import HeroDial from '../components/HeroDial.astro';
 import Status from '../components/Status.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Kicker from '../components/Kicker.astro';
-import Quote from '../components/Quote.astro';
+import Exchange from '../components/Exchange.astro';
 import Arrow from '../components/Arrow.astro';
 import CutRule from '../components/CutRule.astro';
 import Img from '../components/Img.astro';
@@ -37,10 +37,9 @@ const pillars = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <Quote quote={home.opening.quote} class="hero__quote" />
-        <h1 class="h1 hero__title" id="hero-title">
+        <Exchange quote={home.opening.quote} size="xl" as="h1" id="hero-title" class="hero__exchange" replyClass="hero__title">
           {words.map((w, i) => <Fragment><span class="w"><span style={`--w:${i}`}>{w}</span></span>{i < words.length - 1 && ' '}</Fragment>)}
-        </h1>
+        </Exchange>
         <p class="lead hero__lead">{home.opening.intro}</p>
         <div class="btn-row hero__cta">
           <Button href={contactHref}>{home.opening.cta}</Button>
@@ -74,9 +73,8 @@ const pillars = [
     <section class={`section pillar-intro ${p.band ? 'section--band pillar-intro--reverse' : ''}`} id={idx === 0 ? 'services' : undefined} aria-labelledby={`${p.key}-title`}>
       <div class="container pillar-intro__grid">
         <div class="pillar-intro__copy" data-reveal>
-          <h2 class="h2" id={`${p.key}-title`}>{p.intro.name}</h2>
-          <Quote quote={p.intro.quote} />
-          <p class="pillar-intro__line">{p.intro.line}</p>
+          <h2 class="label-heading" id={`${p.key}-title`}>{p.intro.name}</h2>
+          <Exchange quote={p.intro.quote} size="lg">{p.intro.line}</Exchange>
           {p.intro.body.map((t) => <p class="body body-secondary">{t}</p>)}
           {p.intro.closer && <p class="pillar-intro__closer">{p.intro.closer}</p>}
         </div>
@@ -104,8 +102,7 @@ const pillars = [
       <div class="why__intro" data-reveal>
         <div class="why__head">
           <Kicker label={home.why.kicker} />
-          <Quote quote={home.why.quote} />
-          <h2 class="h2" id="why-title">{home.why.title}</h2>
+          <Exchange quote={home.why.quote} size="lg" as="h2" id="why-title">{home.why.title}</Exchange>
         </div>
         <div class="why__side">
           <p class="lead">{home.why.lead}</p>
@@ -177,10 +174,9 @@ const pillars = [
   .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(56px, 8vw, 104px); }
   .hero__grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 48px; align-items: center; }
   .hero__copy { display: grid; gap: 28px; justify-items: start; }
-  .hero__copy :global(.hero__quote) { animation: fade-up 800ms var(--r5-ease-out) both; }
-  .hero__title { max-width: 13ch; font-size: clamp(40px, 5.6vw, var(--r5-h1)); }
-  .hero__title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-  .hero__title .w > span { display: inline-block; animation: word-up 1000ms var(--r5-ease-out) both; animation-delay: calc(120ms + var(--w) * 90ms); }
+  .hero__copy :global(.ex__quote) { animation: fade-up 800ms var(--r5-ease-out) both; }
+  .hero__copy :global(.hero__title .w) { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .hero__copy :global(.hero__title .w > span) { display: inline-block; animation: word-up 1000ms var(--r5-ease-out) both; animation-delay: calc(120ms + var(--w) * 90ms); }
   .hero__lead { max-width: 36ch; animation: fade-up 900ms var(--r5-ease-out) 520ms both; }
   .hero__cta { animation: fade-up 900ms var(--r5-ease-out) 640ms both; }
   .hero__status { animation: fade-up 900ms var(--r5-ease-out) 760ms both; }
@@ -214,7 +210,6 @@ const pillars = [
   .pillar-intro--reverse .pillar-intro__copy { order: 2; }
   .pillar-intro__copy { display: grid; gap: 18px; justify-items: start; }
   .pillar-intro__copy :global(.quote) { margin: 4px 0; }
-  .pillar-intro__line { font-size: var(--r5-lead); line-height: 1.45; font-weight: 600; }
   .pillar-intro__copy .body { max-width: 54ch; }
   .pillar-intro__closer { font-weight: 600; }
   @media (max-width: 900px) {
@@ -270,6 +265,6 @@ const pillars = [
   @media (max-width: 900px) { .book__grid { grid-template-columns: 1fr; gap: 40px; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__title .w > span, .hero__copy :global(.hero__quote), .hero__lead, .hero__cta, .hero__status, .hero__visual { animation: none; }
+    .hero__copy :global(.hero__title .w > span), .hero__copy :global(.ex__quote), .hero__lead, .hero__cta, .hero__status, .hero__visual { animation: none; }
   }
 </style>
