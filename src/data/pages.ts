@@ -73,7 +73,7 @@ export const home = {
     // [2] is verbatim.
     approach: [
       'From defence, critical national infrastructure (CNI) and pharmaceuticals to manufacturing, hospitality and retail, our SIA-licensed officers and consultants support both day-to-day security operations and specialist requirements.',
-      'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or both.',
+      'It starts with understanding your business and what you need from your security. That might mean the right security officer at your front door, clear advice on a complicated risk, or both.',
       'We work out what’s needed, put it in place and stay involved. Every recommendation should have a reason. Everyone on site should know why they’re there.',
     ],
     // Client's original wording, kept for reference (not shown). His first
@@ -82,7 +82,7 @@ export const home = {
     approachClient: [
       'We’re a physical security consultancy with the people to put plans into practice. Our SIA-licensed guards work everywhere from hospitality to the defence sector. Our risk consultancy and intelligence work spans manufacturing, critical infrastructure and plenty in between.',
       'We work with clients across a broad range of sectors, from defence, critical national infrastructure (CNI), pharmaceuticals and manufacturing to hospitality and retail, supporting both day-to-day security operations and specialist consultancy requirements.',
-      'It starts with understanding your business and what you need from your security. That might mean the right officer at your front door, clear advice on a complicated risk, or a team that can help you manage both.',
+      'It starts with understanding your business and what you need from your security. That might mean the right security officer at your front door, clear advice on a complicated risk, or a team that can help you manage both.',
       'We work out what’s needed, put it in place and stay involved. Every recommendation should have a reason. Everyone on site should know why they’re there.',
     ],
     cta: 'Let’s talk',
@@ -142,7 +142,7 @@ export const about = {
     body: [
       'It’s radio shorthand used in parts of UK policing. We liked the principle enough to name the business after it.',
       'Before we can help, we need to understand what we’re helping with. Your organisation, the pressures you’re facing and what you need to achieve. Including the bits that don’t fit neatly into a brief.',
-      'That might mean choosing the right SIA-licensed officer for your gallery opening. Or helping a multinational rethink its security as the business changes.',
+      'That might mean choosing the right SIA-licensed security officer for your gallery opening. Or helping a multinational rethink its security as the business changes.',
       'The scale changes. Our starting point doesn’t: understand properly, then work out how to help.',
     ],
     cta: 'Meet the team',
@@ -246,7 +246,7 @@ export const operationsPage = {
   meta: {
     title: 'SIA Security Guarding, Event & Site Security London | R5 Global',
     description:
-      'Carefully selected SIA-licensed security officers for guarding and asset protection, events and film and production, and vacant, construction and pre-opening sites. Managed by R5 Global.',
+      'Carefully selected SIA-licensed security officers for guarding and asset protection, events and film and TV production, and vacant, construction and pre-opening sites. Managed by R5 Global.',
   },
   process: {
     kicker: 'How we work',

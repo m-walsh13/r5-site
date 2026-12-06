@@ -123,9 +123,8 @@ export const consulting: Service[] = [
       'Advice on protecting confidential conversations',
     ],
     closer: 'Private should mean private.',
-    image: 'tscmFly',
+    image: 'tscmOffice',
     caption: 'Boardrooms · swept, not assumed',
-    landscape: true, // the client's fly-on-the-wall image only works uncropped
   },
 ];
 
@@ -172,7 +171,7 @@ export const securityOperations: Service[] = [
     short: 'Events & production',
     line: 'Quite happy to stay out of the spotlight.',
     body: [
-      'We provide security teams and stewards for public events, private functions and film and production work.',
+      'We provide security teams and stewards for public events, private functions and film and TV production work.',
       'We work with organisers, venues and crews to understand the plans, the people and the practicalities. Who needs to be where, what needs protecting and how the day is meant to run.',
       'Then we put the right team in place, properly briefed and ready to adapt when the running order becomes more of a suggestion.',
       'From welcoming guests to protecting equipment, we help keep things running smoothly.',
@@ -180,7 +179,7 @@ export const securityOperations: Service[] = [
     listIntro: 'We can help with:',
     list: [
       'Public events and private functions',
-      'Film and production security',
+      'Film and TV production security',
       'Stewarding and access control',
       'Protection for crews, equipment and working areas',
     ],

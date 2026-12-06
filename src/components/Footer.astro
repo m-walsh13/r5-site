@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
     <div class="site-footer__bottom micro">
       <span class="site-footer__latin">{site.latin}</span>
       <span>© {site.name} {year} · {site.registered}</span>
-      <span class="site-footer__legal"><a href={link('/privacy/')}>Privacy &amp; cookies</a><button type="button" data-cookie-settings>Cookie settings</button></span>
+      <span class="site-footer__legal"><a href={link('/privacy-policy/')}>Privacy policy</a><a href={link('/terms-conditions/')}>Terms &amp; conditions</a><button type="button" data-cookie-settings>Cookie settings</button></span>
       <span class="site-footer__signoff">Still here? So are we.</span>
     </div>
   </div>
@@ -77,7 +77,8 @@ const year = new Date().getFullYear();
     padding-top: 24px; border-top: 1px solid var(--r5-w-12); color: var(--r5-w-45);
   }
   .site-footer__signoff { color: var(--r5-w-70); }
-  .site-footer__legal { display: inline-flex; gap: 16px; }
+  .site-footer__legal { display: inline-flex; flex-wrap: wrap; gap: 8px 16px; }
+  .site-footer__legal > * { white-space: nowrap; }
   .site-footer__legal a, .site-footer__legal button { color: var(--r5-w-70); text-decoration: none; font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   .site-footer__legal a:hover, .site-footer__legal button:hover { color: var(--r5-white); }
   @media (max-width: 1100px) {

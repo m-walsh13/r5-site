@@ -1,0 +1,71 @@
+---
+// Shared layout for Terms & Conditions and Privacy Policy (content in data/legal.ts).
+import { link } from '../lib/link';
+import Base from '../layouts/Base.astro';
+import { breadcrumbSchema } from '../data/schema';
+import type { LegalPage } from '../data/legal';
+interface Props { page: LegalPage; path: string; description: string }
+const { page, path, description } = Astro.props;
+// "Term: text" list items show the term in bold.
+const split = (s: string) => {
+  const m = s.match(/^([^:]{2,40}):\s(.+)$/);
+  return m ? { term: m[1], text: m[2] } : { term: '', text: s };
+};
+const email = (s: string) => s.split(/(\S+@\S+\.\S+)/);
+---
+<Base title={`${page.title} | R5 Global`} description={description} schema={[breadcrumbSchema(page.title, path)]}>
+  <section class="legal">
+    <div class="container legal__wrap">
+      <nav class="legal__crumb micro" aria-label="Breadcrumb">
+        <a href={link('/')}>R5</a><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span>
+      </nav>
+      <h1 class="h1">{page.title}</h1>
+      <p class="micro muted">Last updated {page.updated}</p>
+
+      <div class="legal__body">
+        {page.intro.map((p) => <p class="legal__intro">{p}</p>)}
+        {page.blocks.map((b) => (
+          <>
+            <h2 class="h3">{b.heading}</h2>
+            {b.paragraphs?.map((p) => <p>{p}</p>)}
+            {b.list && (
+              <ul>
+                {b.list.map((li) => {
+                  const { term, text } = split(li);
+                  return (
+                    <li>
+                      {term && <strong>{term}: </strong>}
+                      {email(text).map((part, i) => (i % 2 ? <a href={`mailto:${part}`}>{part}</a> : part))}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {b.after?.map((p) => <p>{p}</p>)}
+          </>
+        ))}
+        <slot />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding: 28px 0 var(--r5-section); }
+  .legal__wrap { display: grid; gap: 18px; max-width: 760px; }
+  .legal__crumb { display: flex; gap: 10px; color: var(--r5-text-secondary); margin-bottom: 24px; }
+  .legal__crumb a { text-decoration: none; }
+  .legal__body { display: grid; gap: 14px; margin-top: 24px; }
+  .legal__body :global(h2) { margin-top: 22px; }
+  .legal__body :global(p), .legal__body :global(li) { font-size: 16px; line-height: 1.65; color: var(--r5-text-secondary); max-width: 68ch; }
+  .legal__body .legal__intro { font-size: 18px; color: var(--r5-charcoal); }
+  .legal__body :global(strong) { font-weight: 500; color: var(--r5-charcoal); }
+  .legal__body :global(ul) { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+  .legal__body :global(a), .legal__body :global(.legal__link) { color: var(--r5-charcoal); text-decoration: underline; text-underline-offset: 3px; }
+  .legal__body :global(.legal__link) { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .legal__body :global(.legal__table) { overflow-x: auto; }
+  .legal__body :global(table) { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .legal__body :global(th), .legal__body :global(td) { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--r5-border); vertical-align: top; color: var(--r5-text-secondary); }
+  .legal__body :global(th) { font: 500 11px var(--r5-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--r5-charcoal); }
+  .legal__body :global(code) { font: 400 12px var(--r5-mono); color: var(--r5-charcoal); }
+</style>

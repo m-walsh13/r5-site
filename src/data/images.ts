@@ -62,6 +62,14 @@ export const images = {
     alt: "An aerial view of London and the Thames",
     credit: "Benjamin Davies", // https://unsplash.com/photos/aerial-photography-of-london-skyline-during-daytime-Oja2ty_9ZLM
   },
+  // 6 Dec: About page hero (Myles). Licensed stock, 4K original in Downloads.
+  trafalgarLion: {
+    src: '/images/site/trafalgar-lion',
+    alt: 'A bronze lion in Trafalgar Square at sunrise, with Big Ben in the haze behind',
+    credit: 'Supplied by R5 Global',
+    local: { sm: 800, lg: 2400 },
+    focus: '50% 62%',
+  },
   londonDusk: {
     src: 'https://images.unsplash.com/photo-1654457949106-d4f818c49536',
     alt: "The London skyline at dusk",
@@ -78,14 +86,13 @@ export const images = {
     focus: '50% 22%',
     art: true,
   },
-  // Client's own pick ("fly on the wall"), used at Myles' request. Source unknown and it looks
-  // AI-generated — CLIENT TO CONFIRM it's his to use. Licensed Unsplash alternative: photo-1626765702953-adc1a858a274.
-  tscmFly: {
-    src: '/images/site/tscm-fly-on-the-wall',
-    alt: 'A boardroom table with a single fly on the wall behind it',
+  // 6 Dec: replaces the fly-on-the-wall image (Myles). Portrait, supplied by Myles.
+  tscmOffice: {
+    src: '/images/site/tscm-office',
+    alt: 'An office tower at dusk, seen from outside, with people visible at work in its lit meeting rooms',
     credit: 'Supplied by R5 Global',
-    local: { sm: 800, lg: 1257 },
-    focus: '82% 45%', // Myles' edit (smaller fly, tighter crop); keep the fly in frame
+    local: { sm: 800, lg: 1600 },
+    focus: '50% 40%',
   },
   trojanHorse: {
     src: '/images/site/trojan-horse',
@@ -129,14 +136,15 @@ export const images = {
     local: { sm: 800, lg: 1182 },
     focus: '50% 40%',
   },
-  // Client's pick for Consultancy & Intelligence (main) and Security & Risk.
-  // Only 798px wide — ASK CLIENT for the original / a higher-res frame.
+  // Client's pick for Consultancy & Intelligence. 6 Dec: re-graded, higher-res
+  // version (1644px) from the client.
   r5Consultancy: {
-    src: '/images/site/r5-consultancy',
+    src: '/images/site/r5-consultancy-v2',
     alt: 'An R5 Global consultant in conversation, hands clasped beside a studio microphone, R5 patch on his jacket',
     credit: 'R5 Global',
-    local: { sm: 800, lg: 1596 },
+    local: { sm: 800, lg: 1644 },
     focus: '50% 40%',
+    art: true, // keep the client's colour grade: no muting filter
   },
   // Stand-in until there's a project photo. CLIENT TO CONFIRM logo permission.
   raisingCanesLogo: {
@@ -169,10 +177,11 @@ export const images = {
     local: { sm: 800, lg: 1546 },
   },
   nikeAfterDarkTeam: {
-    src: '/images/site/nike-after-dark-team',
-    alt: 'The R5 Global security team in front of the Nike After Dark Tour “RUN” tent',
+    // 6 Dec: new photo from the client (only 786px wide — ask for a larger one if he has it).
+    src: '/images/site/nike-after-dark-team-v2',
+    alt: 'Six R5 Global security officers lined up in front of the Nike “RUN – This race is personal” tent',
     credit: 'R5 Global',
-    local: { sm: 800, lg: 1086 },
-    focus: '50% 80%',
+    local: { sm: 786, lg: 786 },
+    focus: '50% 75%',
   },
 } as const;
