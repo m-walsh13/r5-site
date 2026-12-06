@@ -1,14 +1,12 @@
 // Terms & Conditions and Privacy Policy.
 // CLIENT COPY, verbatim from the current site (r5global.co.uk/terms-conditions/
 // and /privacy-policy/, "Last updated: December 2025"), copied 6 Dec 2026.
-// Only exception: the "Cookies on this website" section at the end of the
-// privacy policy is OURS. It describes the new cookie banner and Google
-// Analytics, which the old policy didn't cover. CLIENT TO APPROVE.
+// (Terms only — the Privacy Policy below now comes from the client's new docx.)
 //
 // Blocks: a heading, then paragraphs and/or a list. A list item written as
 // "Term: text" shows the term in bold.
 
-export type LegalBlock = { heading: string; paragraphs?: string[]; list?: string[]; after?: string[] };
+export type LegalBlock = { heading: string; id?: string; paragraphs?: string[]; list?: string[]; after?: string[]; /** show the cookie table + settings link */ cookies?: boolean };
 export type LegalPage = { title: string; updated: string; intro: string[]; blocks: LegalBlock[] };
 
 const opening =
@@ -102,81 +100,149 @@ export const terms: LegalPage = {
   ],
 };
 
+// Privacy Policy: CLIENT COPY, verbatim from "R5 Global Privacy Statement.docx"
+// (sent by the client, Dec 2026). Replaces the old site's December 2025 policy.
+// The cookie table under section 10 (`cookies: true`) is OURS: section 10 points
+// to "cookie information and consent controls", and this is them.
 export const privacy: LegalPage = {
   title: 'Privacy Policy',
-  updated: 'December 2025',
-  intro: [
-    opening,
-    'R5 Global is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our website and services.',
-  ],
+  updated: 'December 2026',
+  intro: [],
   blocks: [
     {
-      heading: 'Definitions',
-      list: [
-        'Company: R5 Global, London',
-        'Service: Our website and the services provided through it',
-        'Personal Data: Any information that identifies or can identify you, such as your name, email, or phone number',
-        'Usage Data: Automatically collected information, including your IP address, browser type, and pages visited',
-        'Cookies: Small files stored on your device to enhance your experience',
+      heading: '1. Introduction',
+      paragraphs: [
+        'R5 Global is committed to protecting personal information and respecting individual privacy.',
+        'This Privacy Policy explains how we collect, use, store and protect personal information in connection with our website, security services, investigations, tracing, process serving and consultancy activities.',
+        'We process personal information in accordance with applicable UK data protection legislation, including the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018, as amended.',
       ],
     },
     {
-      heading: 'Information We Collect',
+      heading: '2. Information We Collect',
+      paragraphs: ['Depending on the nature of our relationship with you and the services provided, we may collect and process:'],
       list: [
-        'Personal Data: Name, email, phone number',
-        'Usage Data: IP address, browser type, pages visited',
-        'Cookies & Tracking: Used to improve your experience; you can manage cookies via your browser settings',
+        'Names and contact information.',
+        'Business and professional information.',
+        'Information relating to enquiries and service instructions.',
+        'Contractual and financial information.',
+        'Information relevant to security operations and investigations.',
+        'Website usage and technical information, including IP addresses and browser information.',
+      ],
+      after: [
+        'Information may be obtained directly from individuals, clients, authorised third parties, publicly available sources and other lawful sources.',
+        'Where necessary and legally permitted, we may process special category data or information relating to criminal offences, subject to applicable legal requirements and safeguards.',
       ],
     },
     {
-      heading: 'How We Use Your Data',
+      heading: '3. How We Use Personal Information',
+      paragraphs: ['We may process personal information for the following purposes:'],
       list: [
-        'Provide, manage, and improve our services',
-        'Communicate with clients regarding cases, accounts, or requests',
-        'Offer updates, promotions, and relevant offers (unless you opt-out)',
-        'Analyse service usage to improve our website and operations',
+        'Providing and managing our services.',
+        'Responding to enquiries and communicating with clients.',
+        'Conducting lawful security and investigative activities.',
+        'Managing contractual and business relationships.',
+        'Maintaining safety and security.',
+        'Complying with legal and regulatory obligations.',
+        'Preventing fraud and protecting legal rights.',
+        'Improving our website and services.',
+        'Providing relevant marketing communications where legally permitted.',
       ],
     },
     {
-      heading: 'Data Sharing',
+      heading: '4. Lawful Basis for Processing',
+      paragraphs: ['We process personal information where an appropriate lawful basis applies, including:'],
       list: [
-        'Service Providers: Third-party companies assisting in providing our services',
-        'Business Transfers: In the event of a merger, sale, or reorganisation',
-        'Legal Requirements: To comply with laws or protect our rights',
+        'Performance of a contract or steps taken before entering into a contract.',
+        'Compliance with legal obligations.',
+        'Legitimate business interests, where these are not overridden by individual rights and freedoms.',
+        'Consent, where required.',
+        'Protection of vital interests, where applicable.',
       ],
-      after: ['We do not sell your personal information to third parties for marketing purposes without consent.'],
+      after: [
+        'Our legitimate interests may include delivering professional services, maintaining security, preventing fraud, managing business relationships and establishing or defending legal claims.',
+        'Where consent is relied upon, individuals may withdraw their consent at any time.',
+      ],
     },
     {
-      heading: 'Data Retention',
+      heading: '5. Sharing Personal Information',
+      paragraphs: ['Personal information may be shared where necessary and lawful with:'],
       list: [
-        'Clients: All personal data and reports are retained for up to 30 days from delivery. After this, data is securely deleted unless retention is legally required.',
-        retentionStaff,
+        'Clients and authorised representatives.',
+        'Employees, contractors and professional service providers.',
+        'Legal advisers, insurers and regulatory bodies.',
+        'Law enforcement agencies and relevant authorities.',
+        'Technology and business support providers.',
+        'Relevant parties in connection with a business sale or restructuring.',
+      ],
+      after: [
+        'We take appropriate steps to ensure personal information is handled securely and in accordance with applicable data protection requirements.',
+        'We do not sell personal information.',
       ],
     },
     {
-      heading: 'Data Security',
-      paragraphs: ['We use commercially reasonable measures to protect your data. However, no system is completely secure, and we cannot guarantee absolute security.'],
+      heading: '6. Data Retention',
+      paragraphs: [
+        'Personal information is retained only for as long as necessary to fulfil the purposes for which it was collected.',
+        'Retention periods are determined by the nature of the information, the services provided and applicable legal, regulatory, contractual, insurance and operational requirements.',
+        'Information is securely deleted or anonymised when it is no longer required.',
+      ],
     },
     {
-      heading: 'Data Transfer',
-      paragraphs: ['Your personal data may be transferred to locations outside your jurisdiction. Adequate protections are in place to safeguard your information.'],
+      heading: '7. Data Security',
+      paragraphs: [
+        'We implement appropriate technical and organisational measures to protect personal information against unauthorised access, disclosure, alteration, loss or misuse.',
+        'Access to personal information is restricted to authorised individuals where necessary for legitimate business and operational purposes.',
+      ],
     },
     {
-      heading: 'Children’s Privacy',
-      paragraphs: ['We do not knowingly collect data from children under 13. If discovered, we will delete it promptly.'],
+      heading: '8. International Data Transfers',
+      paragraphs: [
+        'Where personal information is transferred outside the United Kingdom, we ensure that appropriate safeguards are in place in accordance with applicable UK data protection legislation.',
+        'These may include recognised adequacy regulations, approved contractual safeguards or other legally permitted transfer mechanisms.',
+      ],
     },
     {
-      heading: 'External Links',
-      paragraphs: ['Our site may contain links to third-party websites. We are not responsible for their privacy practices.'],
+      heading: '9. Your Data Protection Rights',
+      paragraphs: ['Subject to applicable legal conditions and exemptions, individuals may have the right to:'],
+      list: [
+        'Access their personal information.',
+        'Request correction of inaccurate information.',
+        'Request deletion of personal information.',
+        'Request restriction of processing.',
+        'Object to certain processing activities.',
+        'Request data portability.',
+        'Withdraw consent where processing is based on consent.',
+        'Object to direct marketing.',
+      ],
+      after: ['Requests may be submitted using the contact details provided below.'],
     },
     {
-      heading: 'Changes to This Policy',
-      paragraphs: ['We may update this Privacy Policy. Any changes will be communicated via email or a prominent notice on our website.'],
+      heading: '10. Cookies and Website Usage',
+      id: 'cookies',
+      paragraphs: [
+        'Our website may use cookies and similar technologies to support website functionality, analyse usage and improve user experience.',
+        'Where legally required, consent will be obtained before non-essential cookies or similar technologies are used.',
+        'Further information about the cookies used on our website and available preferences is provided through our cookie information and consent controls, where applicable.',
+      ],
+      cookies: true,
     },
     {
-      heading: 'Contact',
-      paragraphs: ['For questions about this policy, contact us at:'],
-      list: ['Email: info@r5global.co.uk'],
+      heading: '11. Third-Party Websites',
+      paragraphs: ['Our website may contain links to external websites. R5 Global is not responsible for the privacy practices of independent third-party websites.'],
+    },
+    {
+      heading: '12. Changes to This Privacy Policy',
+      paragraphs: [
+        'We may update this Privacy Policy periodically to reflect changes in our services, business practices or legal requirements.',
+        'The latest version will be available on our website.',
+      ],
+    },
+    {
+      heading: '13. Contact',
+      paragraphs: [
+        'For enquiries regarding this Privacy Policy or the processing of personal information, please contact info@r5global.co.uk.',
+        'You also have the right to lodge a complaint with the Information Commissioner\'s Office (www.ico.org.uk).',
+      ],
     },
   ],
 };

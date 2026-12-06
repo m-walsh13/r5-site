@@ -1,18 +1,5 @@
 ---
 import LegalPage from '../../components/LegalPage.astro';
-import { privacy, cookieTable } from '../../data/legal';
+import { privacy } from '../../data/legal';
 ---
-<LegalPage page={privacy} path="/privacy-policy/" description="How R5 Global collects, uses and protects personal information, and how this website uses cookies.">
-  <!-- OURS, not client copy: covers the cookie banner. CLIENT TO APPROVE. -->
-  <h2 class="h3" id="cookies">Cookies on this website</h2>
-  <p>This website uses analytics cookies (Google Analytics) only if you accept them in the cookie banner. If you reject them, or don’t choose, none are set.</p>
-  <div class="legal__table">
-    <table>
-      <thead><tr><th>Name</th><th>Purpose</th><th>Lasts</th></tr></thead>
-      <tbody>
-        {cookieTable.map((c) => <tr><td><code>{c.name}</code></td><td>{c.purpose}</td><td>{c.lasts}</td></tr>)}
-      </tbody>
-    </table>
-  </div>
-  <p>You can change your choice at any time: <button type="button" class="legal__link" data-cookie-settings>open cookie settings</button>.</p>
-</LegalPage>
+<LegalPage page={privacy} path="/privacy-policy/" description="How R5 Global collects, uses, stores and protects personal information, and how this website uses cookies." />

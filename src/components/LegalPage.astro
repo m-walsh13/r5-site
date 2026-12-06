@@ -3,7 +3,7 @@
 import { link } from '../lib/link';
 import Base from '../layouts/Base.astro';
 import { breadcrumbSchema } from '../data/schema';
-import type { LegalPage } from '../data/legal';
+import { cookieTable, type LegalPage } from '../data/legal';
 interface Props { page: LegalPage; path: string; description: string }
 const { page, path, description } = Astro.props;
 // "Term: text" list items show the term in bold.
@@ -11,7 +11,9 @@ const split = (s: string) => {
   const m = s.match(/^([^:]{2,40}):\s(.+)$/);
   return m ? { term: m[1], text: m[2] } : { term: '', text: s };
 };
-const email = (s: string) => s.split(/(\S+@\S+\.\S+)/);
+// Emails and www. addresses become links (trailing punctuation stays outside).
+const linkify = (s: string) => s.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+|www\.[\w-]+(?:\.[\w-]+)+)/);
+const href = (t: string) => (t.includes('@') ? `mailto:${t}` : `https://${t}`);
 ---
 <Base title={`${page.title} | R5 Global`} description={description} schema={[breadcrumbSchema(page.title, path)]}>
   <section class="legal">
@@ -26,8 +28,8 @@ const email = (s: string) => s.split(/(\S+@\S+\.\S+)/);
         {page.intro.map((p) => <p class="legal__intro">{p}</p>)}
         {page.blocks.map((b) => (
           <>
-            <h2 class="h3">{b.heading}</h2>
-            {b.paragraphs?.map((p) => <p>{p}</p>)}
+            <h2 class="h3" id={b.id}>{b.heading}</h2>
+            {b.paragraphs?.map((p) => <p>{linkify(p).map((part, i) => (i % 2 ? <a href={href(part)} rel="noopener">{part}</a> : part))}</p>)}
             {b.list && (
               <ul>
                 {b.list.map((li) => {
@@ -35,13 +37,26 @@ const email = (s: string) => s.split(/(\S+@\S+\.\S+)/);
                   return (
                     <li>
                       {term && <strong>{term}: </strong>}
-                      {email(text).map((part, i) => (i % 2 ? <a href={`mailto:${part}`}>{part}</a> : part))}
+                      {linkify(text).map((part, i) => (i % 2 ? <a href={href(part)} rel="noopener">{part}</a> : part))}
                     </li>
                   );
                 })}
               </ul>
             )}
             {b.after?.map((p) => <p>{p}</p>)}
+            {b.cookies && (
+              <>
+                {/* OURS, not client copy: the cookie information section 10 refers to. */}
+                <p>This website uses analytics cookies (Google Analytics) only if you accept them in the cookie banner. If you reject them, or don’t choose, none are set.</p>
+                <div class="legal__table">
+                  <table>
+                    <thead><tr><th>Name</th><th>Purpose</th><th>Lasts</th></tr></thead>
+                    <tbody>{cookieTable.map((c) => <tr><td><code>{c.name}</code></td><td>{c.purpose}</td><td>{c.lasts}</td></tr>)}</tbody>
+                  </table>
+                </div>
+                <p>You can change your choice at any time: <button type="button" class="legal__link" data-cookie-settings>open cookie settings</button>.</p>
+              </>
+            )}
           </>
         ))}
         <slot />
