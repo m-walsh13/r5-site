@@ -1,0 +1,81 @@
+---
+// Privacy & cookies — DRAFT written by us, NOT legal advice and NOT client copy.
+// R5 Global must check it (company details, data contact, retention periods,
+// who processes enquiries) before launch. Placeholders are marked [R5 TO CONFIRM].
+import { link } from '../lib/link';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+const updated = '6 December 2026';
+---
+<Base title="Privacy & Cookies | R5 Global" description="How R5 Global collects, uses and protects personal information, and how this website uses cookies." schema={[breadcrumbSchema('Privacy & cookies', '/privacy/')]}>
+  <section class="legal">
+    <div class="container legal__wrap">
+      <nav class="legal__crumb micro" aria-label="Breadcrumb">
+        <a href={link('/')}>R5</a><span aria-hidden="true">/</span><span aria-current="page">Privacy &amp; cookies</span>
+      </nav>
+      <h1 class="h1">Privacy &amp; cookies</h1>
+      <p class="micro muted">Last updated {updated}</p>
+
+      <div class="legal__body">
+        <h2 class="h3">Who we are</h2>
+        <p>{site.name} [R5 TO CONFIRM: full registered company name and number] is a physical security consultancy based in London, registered in England &amp; Wales. We are registered with the Information Commissioner’s Office (ICO) [R5 TO CONFIRM: registration number]. For anything about your personal information, contact us on <a href={site.phoneHref}>{site.phone}</a> or at [R5 TO CONFIRM: privacy email address].</p>
+
+        <h2 class="h3">What we collect</h2>
+        <p>When you send an enquiry through this website, we collect what you give us: your name, organisation, role, email address, phone number, the services you are interested in, your timing and your message.</p>
+        <p>If you accept analytics cookies, we also collect information about how you use the site, such as pages visited, approximate location (to city level), device and browser. This is described under <a href="#cookies">Cookies</a>.</p>
+
+        <h2 class="h3">How we use it</h2>
+        <ul>
+          <li>To reply to your enquiry and discuss the services you asked about (lawful basis: legitimate interests, or steps before entering a contract).</li>
+          <li>To understand how the website is used so we can improve it, only if you accept analytics cookies (lawful basis: consent).</li>
+        </ul>
+        <p>We do not sell your information or use it for marketing without your permission.</p>
+
+        <h2 class="h3">Who we share it with</h2>
+        <p>Only the service providers that run this website and our enquiries for us: our website host [R5 TO CONFIRM: e.g. Netlify], the service that receives enquiry forms [R5 TO CONFIRM], and, if you accept analytics cookies, Google Analytics (Google Ireland Ltd). Some of these providers may process data outside the UK, under appropriate safeguards.</p>
+
+        <h2 class="h3">How long we keep it</h2>
+        <p>Enquiries are kept for [R5 TO CONFIRM: e.g. 24 months] after our last contact, unless they become part of a client relationship. Analytics data is kept for 14 months.</p>
+
+        <h2 class="h3">Your rights</h2>
+        <p>You can ask to see, correct or delete the personal information we hold about you, object to how we use it, or withdraw consent at any time. Contact us using the details above. If you are unhappy with how we have handled your information, you can complain to the ICO at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p>
+
+        <h2 class="h3" id="cookies">Cookies</h2>
+        <p>Cookies are small files saved on your device. This site uses analytics cookies only if you accept them in the cookie banner. If you reject them, or don’t choose, none are set.</p>
+        <div class="legal__table">
+          <table>
+            <thead><tr><th>Name</th><th>Purpose</th><th>Lasts</th></tr></thead>
+            <tbody>
+              <tr><td><code>r5-cookie-consent</code></td><td>Remembers whether you accepted or rejected analytics cookies (stored in your browser, not sent to us).</td><td>12 months</td></tr>
+              <tr><td><code>_ga</code></td><td>Google Analytics: tells visits apart. Only set if you accept.</td><td>2 years</td></tr>
+              <tr><td><code>_ga_*</code></td><td>Google Analytics: keeps track of a visit. Only set if you accept.</td><td>2 years</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>You can change your choice at any time: <button type="button" class="legal__link" data-cookie-settings>open cookie settings</button>.</p>
+
+        <h2 class="h3">Changes</h2>
+        <p>We may update this policy. The date at the top shows when it last changed.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding: 28px 0 var(--r5-section); }
+  .legal__wrap { display: grid; gap: 18px; max-width: 760px; }
+  .legal__crumb { display: flex; gap: 10px; color: var(--r5-text-secondary); margin-bottom: 24px; }
+  .legal__crumb a { text-decoration: none; }
+  .legal__body { display: grid; gap: 14px; margin-top: 24px; }
+  .legal__body h2 { margin-top: 18px; }
+  .legal__body p, .legal__body li { font-size: 16px; line-height: 1.65; color: var(--r5-text-secondary); max-width: 68ch; }
+  .legal__body ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+  .legal__body a, .legal__link { color: var(--r5-charcoal); text-decoration: underline; text-underline-offset: 3px; }
+  .legal__link { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .legal__table { overflow-x: auto; }
+  .legal__table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .legal__table th, .legal__table td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--r5-border); vertical-align: top; color: var(--r5-text-secondary); }
+  .legal__table th { font: 500 11px var(--r5-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--r5-charcoal); }
+  .legal__table code { font: 400 12px var(--r5-mono); color: var(--r5-charcoal); }
+</style>

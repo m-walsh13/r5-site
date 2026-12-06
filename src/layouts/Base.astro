@@ -1,4 +1,5 @@
 ---
+import CookieBanner from '../components/CookieBanner.astro';
 import { link } from '../lib/link';
 import '@fontsource-variable/dm-sans/index.css';
 import '@fontsource/dm-mono/400.css';
@@ -21,6 +22,8 @@ const { title, description, schema = [] } = Astro.props;
 const pagePath = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length) || '/';
 const canonical = new URL(pagePath, site.url).href;
 const isStaging = import.meta.env.STAGING === 'true' || process.env.STAGING === 'true';
+// Google Analytics ID (G-XXXXXXXXXX), set in the hosting environment. Empty = no analytics.
+const gaId = import.meta.env.PUBLIC_GA_ID || process.env.PUBLIC_GA_ID || '';
 const ogImage = `${images.londonCity.src}?auto=format&fit=crop&w=1200&h=630&q=70`;
 
 const organisation = {
@@ -72,6 +75,7 @@ const organisation = {
       <slot />
     </main>
     <Footer />
+    <CookieBanner gaId={gaId} preview={isStaging || import.meta.env.DEV} />
 
     <a href="#top" class="progress-top" aria-label="Back to top" data-progress>
       <svg viewBox="0 0 48 48" aria-hidden="true">
