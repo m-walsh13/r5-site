@@ -139,7 +139,7 @@ export const images = {
   // Client's pick for Consultancy & Intelligence. 6 Dec: re-graded, higher-res
   // version (1644px) from the client.
   r5Consultancy: {
-    src: '/images/site/r5-consultancy-v2',
+    src: '/images/site/r5-consultancy-v3',
     alt: 'An R5 Global consultant in conversation, hands clasped beside a studio microphone, R5 patch on his jacket',
     credit: 'R5 Global',
     local: { sm: 800, lg: 1644 },
