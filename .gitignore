@@ -11,3 +11,6 @@ apple-design-skill-main/
 
 # Private working notes (client feedback tracker)
 CHANGES-TRACKER.md
+
+# Originals dropped in for scripts/add-image.mjs (the processed .webp files are what get committed)
+uploads/
