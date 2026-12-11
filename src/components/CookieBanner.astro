@@ -89,6 +89,8 @@ const show = Boolean(gaId) || preview;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
     document.head.appendChild(s);
   };
+  // Lets other parts of the page (e.g. the reviews widget) wait for consent.
+  const announce = () => document.dispatchEvent(new Event('r5:consent-granted'));
   const clearAnalyticsCookies = () => {
     const host = location.hostname;
     const domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.'), '.' + host.split('.').slice(-3).join('.')];
@@ -103,9 +105,9 @@ const show = Boolean(gaId) || preview;
   if (banner) {
     const choice = read();
     if (!choice) show();
-    else if (choice.value === 'granted') loadAnalytics();
+    else if (choice.value === 'granted') { loadAnalytics(); announce(); }
 
-    banner.querySelector('[data-cookies-accept]')?.addEventListener('click', () => { save('granted'); hide(); loadAnalytics(); });
+    banner.querySelector('[data-cookies-accept]')?.addEventListener('click', () => { save('granted'); hide(); loadAnalytics(); announce(); });
     banner.querySelector('[data-cookies-reject]')?.addEventListener('click', () => {
       const wasGranted = read()?.value === 'granted';
       save('denied');
