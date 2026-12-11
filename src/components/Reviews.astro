@@ -4,7 +4,6 @@
 // written here: reviews come from the platform itself, never retyped.
 import { reviewSources, reviewsWidget } from '../data/reviews';
 interface Props { count?: number } // kept for existing callers; unused
-const total = reviewSources.reduce((n, s) => n + s.count, 0);
 ---
 <div class="reviews">
   <div class="reviews__panel">
@@ -25,7 +24,7 @@ const total = reviewSources.reduce((n, s) => n + s.count, 0);
     <div class="reviews__cta">
       {reviewSources.map((s) => (
         <a class="btn btn--ghost" href={s.url} target="_blank" rel="noopener">
-          Read {reviewSources.length > 1 ? `our ${s.name} reviews` : `all ${total} reviews`}
+          {reviewSources.length > 1 ? `View ${s.name} reviews` : 'View reviews'}
           <span class="sr-only"> on {s.name} (opens in a new tab)</span>
         </a>
       ))}
