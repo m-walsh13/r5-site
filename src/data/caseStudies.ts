@@ -12,6 +12,9 @@ export type CaseStudyEntry = {
   slug: string;
   title: string;
   standfirst: string;
+  /** Search result title/description (optional; defaults built from title/standfirst). Keep under ~60 / ~155 characters. */
+  metaTitle?: string;
+  metaDescription?: string;
   sector: string;
   line: 'consulting' | 'operations' | 'both';
   /** Service ids from services.ts this case demonstrates. */
@@ -23,6 +26,7 @@ export type CaseStudyEntry = {
 export const caseStudies: CaseStudyEntry[] = [
   {
     slug: 'security-cleared-asset-protection',
+    metaDescription: 'Security-cleared asset protection for a defence sector client: fast mobilisation, hands-on leadership and thorough preparation by R5 Global.',
     title: 'Security-cleared asset protection',
     standfirst: 'Fast mobilisation. Hands-on leadership. Thorough preparation.',
     sector: 'Defence',
@@ -64,6 +68,7 @@ export const caseStudies: CaseStudyEntry[] = [
   },
   {
     slug: 'nike-after-dark-tour-london',
+    metaDescription: 'How R5 Global mobilised additional event security at short notice for the Nike After Dark Tour London, protecting crews and production equipment.',
     title: 'Nike After Dark Tour London',
     standfirst: 'Rapid mobilisation for a major live event.',
     sector: 'Events & Production',
@@ -105,6 +110,7 @@ export const caseStudies: CaseStudyEntry[] = [
   },
   {
     slug: 'elizabeth-xi-bauer',
+    metaDescription: 'Gallery security for Elizabeth Xi Bauer: how R5 Global protected the art while preserving the visitor experience at openings and events.',
     title: 'Elizabeth Xi Bauer',
     standfirst: 'Protecting the art. Preserving the experience.',
     sector: 'Arts & Culture',
@@ -146,6 +152,7 @@ export const caseStudies: CaseStudyEntry[] = [
   },
   {
     slug: 'raising-canes',
+    metaDescription: 'Strategic security expertise behind Raising Cane’s UK expansion: R5 Global’s advice on bringing a US restaurant brand into a new operating environment.',
     title: 'Raising Cane’s',
     standfirst: 'Strategic security expertise behind a major UK expansion.',
     sector: 'Retail & Hospitality',
@@ -193,6 +200,8 @@ export const caseStudies: CaseStudyEntry[] = [
   },
   {
     slug: 'critical-infrastructure-penetration-testing',
+    metaTitle: 'Critical Infrastructure Penetration Testing | R5 Global',
+    metaDescription: 'R5 Global assessed the physical security of government critical infrastructure outside the UK, turning penetration test evidence into clear decisions.',
     title: 'Critical infrastructure: Physical penetration testing',
     standfirst: 'Uncovering hidden risk. Turning operational evidence into clear decisions.',
     sector: 'Defence & Critical Infrastructure',
@@ -238,6 +247,7 @@ export const caseStudies: CaseStudyEntry[] = [
   },
   {
     slug: 'complex-international-investigation',
+    metaDescription: 'A sustained covert investigation into suspected financial fraud across multiple jurisdictions: how R5 Global connected intelligence to evidence.',
     title: 'Complex international investigation',
     standfirst: 'Connecting intelligence. Establishing the evidence.',
     sector: 'International',

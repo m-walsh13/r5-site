@@ -22,6 +22,11 @@ const serviceOptions = [
   ...securityOperations.map((s) => ({ ...s, line: 'operations' })),
 ];
 const timings = ['Planning ahead', 'Within a month', 'Urgent'];
+// Enquiries are sent with Netlify Forms (form name "enquiry"): Netlify emails each one
+// to the address set in Netlify > Forms > Form notifications, and keeps a copy in the
+// Netlify dashboard. On GitHub Pages staging (BASE_URL /r5-site/) there's nothing to
+// receive it, so the form runs in demo mode: it shows the success screen, sends nothing.
+const formDemo = import.meta.env.BASE_URL !== '/' || import.meta.env.DEV;
 ---
 <Base title={page.meta.title} description={page.meta.description} schema={[breadcrumbSchema('Contact', '/contact/')]}>
   <!-- 01 · Book a call -->
@@ -59,9 +64,9 @@ const timings = ['Planning ahead', 'Within a month', 'Urgent'];
         </p>
       </div>
 
-      <!-- PLACEHOLDER: no form backend yet. Point `action` at the chosen handler
-           (CRM, Formspree, Netlify Forms, etc.) — segmentation fields are ready. -->
-      <form class="enq card" action="#" method="post" novalidate data-enquiry>
+      <form class="enq card" name="enquiry" action={link('/contact/')} method="post" novalidate data-enquiry data-netlify="true" netlify-honeypot="company-website" data-demo={formDemo ? 'true' : undefined}>
+        <input type="hidden" name="form-name" value="enquiry" />
+        <p class="sr-only" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
         <div class="enq__steps" data-steps>
           <fieldset class="enq__set">
             <legend class="enq__legend"><span class="micro accent">01</span><span class="label">What's this about?</span></legend>
@@ -131,6 +136,7 @@ const timings = ['Planning ahead', 'Within a month', 'Urgent'];
             <p class="micro muted">Read by a consultant, not a sales funnel.</p>
           </div>
           <p class="enq__error micro" data-error="form" role="alert" hidden>A few required fields still need filling in.</p>
+          <p class="enq__error micro" data-error="send" role="alert" hidden>Sorry, your enquiry didn't send. Please try again, or call us on <a href={site.phoneHref}>{site.phone}</a>.</p>
         </div>
 
         <div class="enq__done" data-done hidden tabindex="-1">
@@ -273,12 +279,23 @@ const timings = ['Planning ahead', 'Within a month', 'Urgent'];
         return;
       }
       formError.hidden = true;
-      // PLACEHOLDER: send FormData(form) to the chosen endpoint here.
-      form.querySelector<HTMLElement>('[data-steps]')!.hidden = true;
-      const done = form.querySelector<HTMLElement>('[data-done]')!;
-      done.hidden = false;
-      done.focus();
-      form.scrollIntoView({ block: 'start' });
+      const sendError = form.querySelector<HTMLElement>('[data-error="send"]')!;
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const showDone = () => {
+        form.querySelector<HTMLElement>('[data-steps]')!.hidden = true;
+        const done = form.querySelector<HTMLElement>('[data-done]')!;
+        done.hidden = false;
+        done.focus();
+        form.scrollIntoView({ block: 'start' });
+      };
+      if (form.dataset.demo) { showDone(); return; } // staging: nothing to send to
+      sendError.hidden = true;
+      button.disabled = true;
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .then((r) => { if (!r.ok) throw new Error(String(r.status)); showDone(); })
+        .catch(() => { sendError.hidden = false; })
+        .finally(() => { button.disabled = false; });
     });
   }
 </script>

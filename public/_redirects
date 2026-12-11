@@ -1,0 +1,24 @@
+# Old r5global.co.uk pages (WordPress site, page-sitemap.xml, Dec 2026) -> new pages.
+# 301 = permanent, so Google moves any ranking across. Read by Netlify; ignored on GitHub Pages staging.
+/contact-us             /contact/                                    301
+/contact-us/            /contact/                                    301
+/corporate-consulting   /consulting/                                 301
+/corporate-consulting/  /consulting/                                 301
+/faq                    /consulting/#faqs                            301
+/faq/                   /consulting/#faqs                            301
+/testimonials           /about/#reviews-title                        301
+/testimonials/          /about/#reviews-title                        301
+/terms-conditions       /                                            301
+/terms-conditions/      /                                            301
+# Tracing pages: no tracing service on the new site yet. ASK CLIENT whether
+# tracing is still offered; if so it should get its own section/page.
+/tracing                /consulting/#corporate-investigations        301
+/tracing/               /consulting/#corporate-investigations        301
+/tracing_old            /consulting/#corporate-investigations        301
+/tracing_old/           /consulting/#corporate-investigations        301
+/people-tracing-services   /consulting/#corporate-investigations     301
+/people-tracing-services/  /consulting/#corporate-investigations     301
+# Old WordPress system addresses
+/wp-admin/*             /                                            301
+/wp-login.php           /                                            301
+/feed/*                 /                                            301

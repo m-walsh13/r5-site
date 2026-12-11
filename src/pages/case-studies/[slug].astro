@@ -52,7 +52,7 @@ const schema = [
   },
 ];
 ---
-<Base title={`${c.title} | Case Study | R5 Global`} description={`${c.standfirst} ${c.sections[0].body[0]}`} schema={schema}>
+<Base title={c.metaTitle ?? `${c.title} | Case Study | R5 Global`} description={c.metaDescription ?? `${c.standfirst} ${c.sections[0].body[0]}`} schema={schema}>
   <article>
     <header class="art-hero">
       <div class="container">

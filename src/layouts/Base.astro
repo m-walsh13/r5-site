@@ -10,7 +10,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { consulting, securityOperations } from '../data/services';
-import { images } from '../data/images';
 
 interface Props {
   title: string;
@@ -24,7 +23,8 @@ const canonical = new URL(pagePath, site.url).href;
 const isStaging = import.meta.env.STAGING === 'true' || process.env.STAGING === 'true';
 // Google Analytics ID (G-XXXXXXXXXX), set in the hosting environment. Empty = no analytics.
 const gaId = import.meta.env.PUBLIC_GA_ID || process.env.PUBLIC_GA_ID || '';
-const ogImage = `${images.londonCity.src}?auto=format&fit=crop&w=1200&h=630&q=70`;
+// Share image (WhatsApp, LinkedIn etc.): Trafalgar lion + R5 patch, 1200x630. Absolute production URL.
+const ogImage = `${site.url}/images/og-r5.jpg`;
 
 const organisation = {
   '@context': 'https://schema.org',
@@ -32,7 +32,7 @@ const organisation = {
   '@id': `${site.url}/#organisation`,
   name: site.name,
   url: `${site.url}/`,
-  logo: `${site.url}/favicon.svg`,
+  logo: `${site.url}/images/r5-logo.png`,
   image: ogImage,
   slogan: site.masterLine,
   description: site.description,
@@ -52,6 +52,7 @@ const organisation = {
     <link rel="canonical" href={canonical} />
     {isStaging && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={link('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#F6F5F2" />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 
@@ -62,6 +63,9 @@ const organisation = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A Trafalgar Square lion with Big Ben behind it, and the R5 Global patch" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script is:inline>document.documentElement.classList.add('js');</script>

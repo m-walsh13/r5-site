@@ -55,7 +55,7 @@ export const home = {
   meta: {
     title: 'R5 Global | Physical Security Consultancy & SIA Guarding, London',
     description:
-      'A physical security consultancy with the people to put plans into practice. Risk consultancy, penetration testing, investigations, intelligence and SIA-licensed guarding from London.',
+      'Physical security consultancy with the people to put plans into practice: risk consultancy, penetration testing, investigations and SIA guarding, London.',
   },
   opening: {
     // NOT CLIENT COPY — eyebrow restored from the build version. Not shown while
@@ -133,7 +133,7 @@ export const about = {
   meta: {
     title: 'About R5 Global | Physical Security Consultancy, London',
     description:
-      'R5 means you’re coming through loud and clear. Meet the team behind R5 Global: physical security consultancy and SIA-licensed security operations, led by specialist policing and security experience.',
+      'Meet the team behind R5 Global: physical security consultancy and SIA-licensed security operations in London, led by specialist policing experience.',
   },
   hero: {
     kicker: 'About R5',
@@ -189,9 +189,9 @@ export const about = {
 export const consultingPage = {
   // SEO meta written by us, not the client — client to confirm.
   meta: {
-    title: 'Security Consultancy, Penetration Testing & Investigations UK | R5 Global',
+    title: 'Security Consultancy & Penetration Testing UK | R5 Global',
     description:
-      'Security and risk consultancy, physical penetration testing, corporate investigations, intelligence and threat monitoring, and TSCM sweeps. Clear findings and practical advice from R5 Global.',
+      'Security risk consultancy, physical penetration testing, corporate investigations, threat intelligence and TSCM sweeps. Clear findings, practical advice.',
   },
   process: {
     kicker: 'How we work',
@@ -246,7 +246,7 @@ export const operationsPage = {
   meta: {
     title: 'SIA Security Guarding, Event & Site Security London | R5 Global',
     description:
-      'Carefully selected SIA-licensed security officers for guarding and asset protection, events and film and TV production, and vacant, construction and pre-opening sites. Managed by R5 Global.',
+      'SIA-licensed security officers for guarding, asset protection, events, film and TV production, and vacant or construction sites across London. Managed by R5.',
   },
   process: {
     kicker: 'How we work',
@@ -310,7 +310,7 @@ export const contactPage = {
   meta: {
     title: 'Contact R5 Global | Discuss Your Security Requirements',
     description:
-      'Tell us about your organisation, what you’re dealing with and what you need to achieve. Contact R5 Global about security consultancy, investigations, intelligence or SIA-licensed security operations.',
+      'Contact R5 Global about security consultancy, investigations, intelligence or SIA-licensed security operations. Book a call or send us your requirements.',
   },
   book: {
     kicker: 'Contact',
