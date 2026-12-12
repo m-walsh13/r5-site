@@ -69,7 +69,7 @@ const formDemo = import.meta.env.BASE_URL !== '/' || import.meta.env.DEV;
         <p class="sr-only" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
         <div class="enq__steps" data-steps>
           <fieldset class="enq__set">
-            <legend class="enq__legend"><span class="micro accent">01</span><span class="label">What's this about?</span></legend>
+            <legend class="enq__legend"><span class="micro accent enq__num" aria-hidden="true"></span><span class="label">What's this about?</span></legend>
             <div class="enq__segments">
               {segments.map((s) => (
                 <label class="seg">
@@ -84,7 +84,7 @@ const formDemo = import.meta.env.BASE_URL !== '/' || import.meta.env.DEV;
           </fieldset>
 
           <fieldset class="enq__set" data-services hidden>
-            <legend class="enq__legend"><span class="micro accent">02</span><span class="label">Which services?</span><span class="micro muted">Optional</span></legend>
+            <legend class="enq__legend"><span class="micro accent enq__num" aria-hidden="true"></span><span class="label">Which services?</span><span class="micro muted">Optional</span></legend>
             <div class="chip-row enq__chips">
               {serviceOptions.map((s) => (
                 <label class="pick" data-line={s.line}>
@@ -96,7 +96,7 @@ const formDemo = import.meta.env.BASE_URL !== '/' || import.meta.env.DEV;
           </fieldset>
 
           <fieldset class="enq__set">
-            <legend class="enq__legend"><span class="micro accent">03</span><span class="label">Your details</span></legend>
+            <legend class="enq__legend"><span class="micro accent enq__num" aria-hidden="true"></span><span class="label">Your details</span></legend>
             <div class="enq__fields">
               <label class="field"><span class="micro">Name *</span><input type="text" name="name" autocomplete="name" required /></label>
               <label class="field"><span class="micro">Organisation</span><input type="text" name="organisation" autocomplete="organization" /></label>
@@ -107,7 +107,7 @@ const formDemo = import.meta.env.BASE_URL !== '/' || import.meta.env.DEV;
           </fieldset>
 
           <fieldset class="enq__set">
-            <legend class="enq__legend"><span class="micro accent">04</span><span class="label">How soon?</span></legend>
+            <legend class="enq__legend"><span class="micro accent enq__num" aria-hidden="true"></span><span class="label">How soon?</span></legend>
             <div class="chip-row">
               {timings.map((t, i) => (
                 <label class="pick"><input type="radio" name="timing" value={t} checked={i === 0} /><span>{t}</span></label>
@@ -116,7 +116,7 @@ const formDemo = import.meta.env.BASE_URL !== '/' || import.meta.env.DEV;
           </fieldset>
 
           <fieldset class="enq__set">
-            <legend class="enq__legend"><span class="micro accent">05</span><span class="label">What's the situation?</span></legend>
+            <legend class="enq__legend"><span class="micro accent enq__num" aria-hidden="true"></span><span class="label">What's the situation?</span></legend>
             <label class="field field--wide">
               <span class="sr-only">Message *</span>
               <textarea name="message" rows="5" required placeholder="Give us the outline. Keep the sensitive detail for the call if you prefer."></textarea>
@@ -175,6 +175,10 @@ const formDemo = import.meta.env.BASE_URL !== '/' || import.meta.env.DEV;
   .enq__steps { display: grid; gap: 36px; }
   .enq__set { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 16px; }
   .enq__legend { display: flex; align-items: center; gap: 12px; padding: 0; margin-bottom: 16px; }
+  /* Step numbers count only the steps on show (02 appears once a line is chosen) */
+  .enq__steps { counter-reset: enq-step; }
+  .enq__set:not([hidden]) { counter-increment: enq-step; }
+  .enq__num::before { content: counter(enq-step, decimal-leading-zero); }
   .enq__segments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .seg {
     position: relative; display: grid; gap: 6px; align-content: start; padding: 18px 18px 20px; min-height: 132px;

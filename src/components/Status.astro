@@ -5,5 +5,5 @@ const { text = site.status, onDark = false, class: className = '' } = Astro.prop
 ---
 <span class={`r5-status ${onDark ? 'r5-status--on-dark' : ''} ${className}`}>
   <span class="r5-status__dot" aria-hidden="true"></span>
-  <span>{text}</span>
+  <span>{text.replace(/ \/ /g, '\u00a0/\u00a0')}</span>
 </span>

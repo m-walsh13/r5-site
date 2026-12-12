@@ -3,6 +3,7 @@
 // widget. Content and set-up notes in data/reviews.ts. No review text is
 // written here: reviews come from the platform itself, never retyped.
 import { reviewSources, reviewsWidget } from '../data/reviews';
+import Button from './Button.astro';
 interface Props { count?: number } // kept for existing callers; unused
 ---
 <div class="reviews">
@@ -23,10 +24,9 @@ interface Props { count?: number } // kept for existing callers; unused
     ))}
     <div class="reviews__cta">
       {reviewSources.map((s) => (
-        <a class="btn btn--ghost" href={s.url} target="_blank" rel="noopener">
-          {reviewSources.length > 1 ? `View ${s.name} reviews` : 'View reviews'}
-          <span class="sr-only"> on {s.name} (opens in a new tab)</span>
-        </a>
+        <Button href={s.url} variant="ghost" target="_blank" rel="noopener">
+          {reviewSources.length > 1 ? `View ${s.name} reviews` : 'View reviews'}<span class="sr-only"> on {s.name} (opens in a new tab)</span>
+        </Button>
       ))}
     </div>
   </div>
@@ -59,7 +59,8 @@ interface Props { count?: number } // kept for existing callers; unused
   @media (max-width: 600px) {
     .reviews__panel { padding: 22px 20px; }
     .reviews__score { gap: 16px; }
-    .reviews__cta, .reviews__cta .btn { width: 100%; justify-content: center; }
+    .reviews__cta { width: 100%; }
+    .reviews__cta :global(.btn) { width: 100%; justify-content: space-between; }
   }
 </style>
 

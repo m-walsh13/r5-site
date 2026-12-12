@@ -60,6 +60,8 @@ button { cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ----------------------------------------------------------- Typography */
+/* No one-word last lines in running copy */
+p, li, figcaption, blockquote { text-wrap: pretty; }
 .h1, .h2, .h3 { font-weight: 600; text-wrap: balance; }
 .h1 { font-size: var(--r5-h1); line-height: var(--r5-h1-lh); letter-spacing: var(--r5-h1-ls); }
 .h2 { font-size: var(--r5-h2); line-height: var(--r5-h2-lh); letter-spacing: var(--r5-h2-ls); }
@@ -146,6 +148,10 @@ button { cursor: pointer; }
 .btn--sm { --btn-h: 44px; padding-left: 20px; padding-right: 6px; gap: 12px; }
 .btn--sm .btn__icon { width: 32px; height: 32px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Smallest phones: a long label wraps inside the button instead of running off the screen */
+@media (max-width: 400px) {
+  .btn { max-width: 100%; height: auto; min-height: var(--btn-h); padding-top: 8px; padding-bottom: 8px; white-space: normal; line-height: 1.3; text-align: left; }
+}
 
 /* Text link: charcoal + orange dot (tokens.css .r5-link), with motion */
 .r5-link { font-size: var(--r5-label); letter-spacing: var(--r5-label-ls); font-weight: 500; }
@@ -209,12 +215,13 @@ a:hover .media img, .media--zoom:hover img { transform: scale(1.045); }
 .media__tag {
   position: absolute; left: 18px; bottom: 18px; z-index: 3;
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 12px; border-radius: var(--r5-pill);
+  max-width: calc(100% - 36px);
+  padding: 7px 14px 7px 12px; border-radius: 16px; /* a pill on one line, a soft card if it wraps */
   background: var(--r5-white); color: var(--r5-charcoal);
-  font: 400 var(--r5-micro)/1 var(--r5-mono); letter-spacing: var(--r5-micro-ls); text-transform: uppercase;
+  font: 400 var(--r5-micro)/1.4 var(--r5-mono); letter-spacing: var(--r5-micro-ls); text-transform: uppercase;
 }
 .media--cut-bl .media__tag { left: auto; right: 18px; }
-.media__tag::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--r5-accent); }
+.media__tag::before { content: ''; flex: none; align-self: flex-start; margin-top: calc(0.7em - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: var(--r5-accent); }
 
 /* Two-tone mark: the orange 5 (Main/Small above 44px only — see Logo.astro) */
 .logo__five { fill: var(--r5-orange); }
